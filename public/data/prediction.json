@@ -1,56 +1,57 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 4,
+    "snow_day_probability": 5,
     "confidence_level": "moderate",
     "primary_factors": [
-      "Most of the precipitation is forecast to be rain on Sunday (11/29), not snow, with temperatures well above freezing during the day.",
-      "For the Monday (11/30) school commute window (about 6–8 a.m.), your hourly forecast shows temperatures around 33–34°F with only a *slight chance* of precipitation, and then dry/cloudy after about 7 a.m.",
-      "Because air temps are forecast to stay above 32°F through the Monday morning bus hours, widespread ice from “wet roads freezing” is *not* the main expected hazard (but patchy slick spots could still occur if temps run colder than forecast).",
-      "Winds look modest (around 7–9 mph Monday morning), so blowing/drifting snow and whiteout visibility are not indicated.",
-      "No winter storm-type alerts were provided in the supplied forecast data."
+      "Most precipitation is forecast to fall Sunday (11/29) as rain, not snow, with temperatures in the 40s.",
+      "By the Monday (11/30) bus window (~6–8 a.m.), the forecast is dry with temps ~33–34°F and wind chills in the upper 20s°F (cold but not extreme).",
+      "Main risk is leftover wet pavement from Sunday evening/night plus temperatures near freezing Sunday night (spotty refreeze/black ice is possible, especially on bridges/untreated spots).",
+      "Winds Monday morning look modest; drifting snow/whiteouts are not indicated.",
+      "No freezing rain signal in the provided hourly forecast, and NWS digital guidance does not show freezing rain for Rockford."
     ],
     "timeline": {
-      "conditions_start": "Sun 11/29 morning: rain showers develop and continue through the day (wet roads likely).",
-      "peak_impact_time": "Late Sun 11/29 evening into very early Mon 11/30 (about 12–6 a.m.): cooling temperatures with a small chance of lingering light precipitation (some hours show a rain/snow mix chance near daybreak).",
-      "conditions_improve": "Mon 11/30 around 7–9 a.m.: forecast turns dry/mostly cloudy with temps rising slowly into the mid/upper 30s."
+      "conditions_start": "Sunday 11/29 morning through evening: steady rain and wet roads expected.",
+      "peak_impact_time": "Monday 11/30 about 2–7 a.m.: coldest part of the night/morning with some lingering light precip chances before turning dry; this is the main window for any refreeze risk.",
+      "conditions_improve": "Monday 11/30 after ~7 a.m.: precipitation chances drop to near 0% and temperatures slowly rise through the morning."
     },
-    "decision_rationale": "Based on the hourly forecast you supplied for Rockford, MI, the Monday 11/30 morning commute window does not show a strong closure signal: temperatures are forecast to be just above freezing (about 33–34°F at 6–8 a.m.) and precipitation chances are low by daybreak, with no wind/visibility concerns. The main *potential* problem would be leftover wet pavement from Sunday’s rain, but with temps staying above 32°F during bus hours, a widespread refreeze/black-ice event is not the most likely outcome.\n\nAs a cross-check, the NWS Grand Rapids “Tabular State Forecast for Michigan” issued 5:15 AM EST Sat Nov 28, 2026 also supports a quieter Monday daytime in the Grand Rapids area (near Rockford), showing Monday as partly cloudy with 0% daytime precip chance for Grand Rapids after the Sunday system, and temps around low 30s / upper 30s. Source: NWS product SFTMI (FPUS63 KGRR), issued 5:15 AM EST Nov 28, 2026, https://forecast.weather.gov/product.php?format=CI&glossary=0&issuedby=MI&product=SFT&site=RAH&version=1. \n\nWhat’s genuinely unknown right now (and could change the call): exact pavement temperatures on neighborhood roads and bridges, and whether the Sunday rain ends early enough for any patchy freezing to develop before sunrise Monday if temps trend a couple degrees colder than forecast.",
+    "decision_rationale": "A full-day, districtwide closure for Rockford Public Schools on Monday, Nov 30, 2026 looks unlikely based on the forecast you provided and National Weather Service guidance.\n\nWhat the forecast suggests:\n- Sunday (11/29) is a rain day (temps mainly upper 30s to mid 40s). Wet roads are likely.\n- Sunday night into early Monday: temperatures fall toward freezing (around 31–34°F). NWS Rockford point forecast (text) calls for a low near 31°F Sunday night and a dry/partly sunny Monday with a high near 37°F (last update shown as 7:03 a.m. EST Sat Nov 28, 2026). Source/URL/time: `https://forecast.weather.gov/MapClick.php?FcstType=text&lat=43.1262&lon=-85.5566` (forecast updated 7:03 a.m. EST Nov 28, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=text&lat=43.1262&lon=-85.5566))\n- The NWS hourly/digital forecast for Rockford (last update shown as 6:03 p.m. EST Sat Nov 28, 2026) keeps air temps around 33–34°F during 6–8 a.m. Monday, with wind chills roughly 27–28°F, and precipitation chances dropping to 0% by about 7 a.m. Source/URL/time: `https://forecast.weather.gov/MapClick.php?FcstType=digital&lat=43.1262&lon=-85.5566` (forecast updated 6:03 p.m. EST Nov 28, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=digital&lat=43.1262&lon=-85.5566))\n- The NWS Grand Rapids Area Forecast Discussion highlights “widespread steady rain expected Sunday,” then “dry… Monday through Thursday.” Source/URL/time: `https://forecast.weather.gov/product.php?issuedby=GRR&product=AFD` (2:49 p.m. EST Sat Nov 28, 2026). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=txt&glossary=0&highlight=off&issuedby=GRR&product=AFD&site=NWS&version=1))\n\nWhy the closure risk isn’t zero:\n- If roads are soaked Sunday evening and temperatures dip to around 31–32°F before daybreak Monday, some places could refreeze (black ice risk). That kind of “patchy but dangerous” icing can matter for bus routes.\n\nWhat’s unknown (important):\n- Actual road conditions early Monday (treated vs. untreated neighborhood roads, bridges, shaded areas).\n- How quickly surfaces cool vs. the air temperature (pavement temps can differ).\n\nGiven the current signals (mainly rain Sunday, ending/weakening overnight, then dry Monday morning with temps just above freezing), I estimate a low chance of a full-day closure.",
     "alternative_scenarios": [
       {
-        "scenario": "Warmer/faster clearing: rain ends earlier Sunday night and Monday morning is dry with temps 35–37°F by bus time.",
-        "probability": 0.55,
-        "impact": "Little to no slick travel; closure risk near zero (normal delays unlikely)."
+        "scenario": "Colder overnight + lingering showers: temps slip to ~30–31°F during 4–7 a.m. and wet roads refreeze in many spots (widespread slick side roads).",
+        "probability": 0.2,
+        "impact": "Closure risk rises (more likely delay or possible closure if icing is widespread)."
       },
       {
-        "scenario": "Colder by 2–4°F with lingering drizzle/showers: temps near 31–32°F around 5–8 a.m. Monday with leftover wet roads.",
-        "probability": 0.3,
-        "impact": "Patchy black ice on bridges/secondary roads becomes plausible; could raise closure odds (or at least delays) if widespread."
+        "scenario": "As-forecast: rain ends before/around midnight, temps hover 33–35°F at bus time, roads improve with limited icy patches.",
+        "probability": 0.65,
+        "impact": "Most likely outcome: normal school day (at most, a localized slick-spot commute)."
       },
       {
-        "scenario": "Unexpected band of accumulating wet snow around daybreak Monday.",
+        "scenario": "Warmer/drier: rain ends earlier Sunday evening and temps stay 35–38°F overnight; roads dry out more.",
         "probability": 0.15,
-        "impact": "Reduced traction/visibility during bus runs; could push toward a delay or closure if it accumulates quickly."
+        "impact": "Very low closure risk."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Plan as a normal school day for Mon 11/30, but be ready for a last-minute update if temps trend colder overnight Sunday and any precipitation lingers into daybreak.",
-        "On Sunday evening, re-check the latest local NWS point forecast for Rockford and watch specifically for: (1) predicted temps at 5–8 a.m., and (2) any mention of freezing drizzle or slick spots."
+        "Plan for a normal Monday, but monitor for refreeze risk overnight Sunday into early Monday (especially if temps trend closer to 31–32°F).",
+        "Be ready to message families early if reports of widespread slick side roads come in before 5–6 a.m."
       ],
       "for_residents": [
-        "If it rains Sunday, assume roads may be wet early Monday; allow extra stopping distance, especially on bridges and less-traveled roads.",
-        "Before leaving Monday morning, check current conditions (outside temperature at home, driveway/sidewalk slickness). Conditions on your street/route are unknown from this forecast alone."
+        "If driving/walking early Monday, watch for slick bridges and shaded roads—this setup can create isolated black ice even when the air temp is 33–34°F.",
+        "Check updates late Sunday night and early Monday morning in case temperatures trend colder than forecast."
       ],
       "for_authorities": [
-        "Focus monitoring on the Sunday night–Monday sunrise window for any brief period of temps at/under 32°F combined with lingering light precip or wet pavement, which is the only meaningful closure-style hazard suggested here."
+        "Continue monitoring near-freezing temps Sunday night and any lingering light precip; the main concern would be spotty refreeze before daybreak Monday.",
+        "If temperatures trend colder, focus checks on bridges/overpasses and low-traffic roads where wet pavement can freeze first."
       ]
     },
     "updates_needed": true,
     "next_evaluation_time": "2026-11-29 20:00 EST"
   },
-  "evidenceTimestamp": "2026-11-28T18:20:26.474Z",
-  "timestamp": "2026-11-28T18:21:17.551Z",
+  "evidenceTimestamp": "2026-11-28T23:19:15.319Z",
+  "timestamp": "2026-11-28T23:20:06.581Z",
   "targetDate": "2026-11-30",
   "targetDayName": "Monday",
   "daysAhead": 2,
@@ -73,7 +74,7 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-11-28T18:06:17+00:00"
+      "updatedAt": "2026-11-28T23:03:21+00:00"
     },
     "forecast": {
       "forecastday": [
@@ -81,70 +82,15 @@
           "date": "2026-11-28",
           "hour": [
             {
-              "time": "2026-11-28 13:00",
-              "temp_f": 45,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "12 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 7,
-              "wind_mph": 12
-            },
-            {
-              "time": "2026-11-28 14:00",
-              "temp_f": 46,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "13 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 5,
-              "wind_mph": 13
-            },
-            {
-              "time": "2026-11-28 15:00",
-              "temp_f": 46,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "13 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 3,
-              "wind_mph": 13
-            },
-            {
-              "time": "2026-11-28 16:00",
-              "temp_f": 46,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "12 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 3,
-              "wind_mph": 12
-            },
-            {
-              "time": "2026-11-28 17:00",
-              "temp_f": 45,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "9 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 9
-            },
-            {
               "time": "2026-11-28 18:00",
-              "temp_f": 44,
+              "temp_f": 45,
               "condition": {
                 "text": "Partly Cloudy"
               },
-              "wind": "8 mph",
+              "wind": "6 mph",
               "wind_dir": "SW",
               "precipitation_probability_pct": 2,
-              "wind_mph": 8
+              "wind_mph": 6
             },
             {
               "time": "2026-11-28 19:00",
@@ -152,10 +98,10 @@
               "condition": {
                 "text": "Mostly Clear"
               },
-              "wind": "6 mph",
+              "wind": "5 mph",
               "wind_dir": "SW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 6
+              "wind_mph": 5
             },
             {
               "time": "2026-11-28 20:00",
@@ -170,7 +116,7 @@
             },
             {
               "time": "2026-11-28 21:00",
-              "temp_f": 41,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Clear"
               },
@@ -204,7 +150,7 @@
           ],
           "day": {
             "mintemp_f": 40,
-            "maxtemp_f": 46
+            "maxtemp_f": 45
           }
         },
         {
