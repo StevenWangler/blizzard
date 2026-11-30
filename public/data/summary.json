@@ -1,15 +1,16 @@
 {
   "architecture": "single-forecaster-v1",
-  "probability": 1,
-  "confidence": "high",
+  "probability": 2,
+  "confidence": "moderate",
   "primary_factors": [
-    "Forecast is dry through the Tuesday (Dec 1) morning bus hours (no accumulating snow or freezing rain indicated in the supplied hourly forecast).",
-    "Temperatures are near/below freezing overnight (upper 20s to low 30s °F), which can allow isolated slick spots if any pavement is already wet—but the forecast does not show new precipitation to create widespread ice.",
-    "Winds are light (generally a few mph), so blowing/drifting snow and major visibility problems are not expected.",
-    "NWS point forecast near Rockford for Tuesday is mostly cloudy and mild (around low 40s) with no winter hazard highlighted in that forecast update."
+    "No accumulating snow or freezing rain is forecast in the provided hourly data (precipitation probability stays 0–1%).",
+    "Temperatures are near/below freezing overnight (low around 29°F), so a few slick spots are possible only if pavement is already wet (road wetness is unknown).",
+    "Winds are light (generally 1–6 mph), so blowing/drifting snow and major visibility problems are not expected.",
+    "Temperatures rise above freezing during the morning and into the 40s by afternoon, which reduces the risk of worsening travel conditions after daybreak.",
+    "No weather alerts are listed in the supplied forecast. The NWS Grand Rapids forecast discussion also describes cool/dry weather early in the week and shows no Michigan advisories."
   ],
-  "decision_rationale": "Based on the provided hourly forecast for Rockford (local time), precipitation chances are essentially zero overnight and during the Tuesday morning commute, with temps near 30°F and light winds—conditions that typically do not justify a districtwide full-day closure by themselves.\n\nFor an external cross-check, the National Weather Service point forecast very near Rockford (\"2 Miles SW Rockford MI\") was updated at 1:21 pm EST on Nov 30, 2026 and calls for mostly cloudy conditions Tuesday with a high near 41°F and light south winds, with no mention of wintry precipitation in that period (Source: NWS Grand Rapids point forecast page, https://forecast.weather.gov/MapClick.php?lat=43.10894&lon=-85.58715, update time shown on page: 1:21 pm EST Nov 30, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.10894&lon=-85.58715))\n\nWhat we do NOT know from the data provided: whether roads/side streets/bus routes will be wet Monday evening and then refreeze into patchy black ice by early Tuesday. If pavement is dry, the risk is very low; if pavement is wet in spots, there could be localized slick areas, but that still usually points more toward caution/delays than a full-day closure.",
-  "timestamp": "2026-11-30T18:25:35.885Z",
+  "decision_rationale": "Based on the supplied hourly forecast for Rockford, MI for Tuesday 2026-12-01, there is essentially no sign of a snow/ice event during the overnight or morning commute window (0–1% precip chance, mostly cloudy, light winds). With temperatures hovering near 29–30°F in the early morning, the only meaningful travel concern would be isolated black ice if roads/parking lots are still wet from earlier precipitation—however, actual pavement wetness and untreated back-road conditions are unknown from the provided data. The broader NWS Grand Rapids Area Forecast Discussion issued 1:58 PM EST Mon Nov 30, 2026 supports a quiet pattern (cool and dry early week; no MI advisories). Source (forecast discussion): `https://forecast.weather.gov/product.php?format=ci&issuedby=GRR&product=AFD&site=NWS&version=1` (Issued 1:58 PM EST Nov 30, 2026). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=ci&issuedby=GRR&product=AFD&site=NWS&version=1&utm_source=openai))",
+  "timestamp": "2026-11-30T23:21:18.353Z",
   "targetDate": "2026-12-01",
   "targetDayName": "Tuesday",
   "daysAhead": 1,
