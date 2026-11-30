@@ -2,54 +2,54 @@
   "architecture": "single-forecaster-v1",
   "final": {
     "snow_day_probability": 1,
-    "confidence_level": "moderate",
+    "confidence_level": "high",
     "primary_factors": [
-      "No snow, freezing rain, or sleet is forecast in the provided hourly data during the overnight period or the 6–8 a.m. bus window (precipitation probability stays at 0–1%).",
-      "Temperatures are near/below freezing early Tuesday (around 29–31°F), but they rise above freezing by mid-morning, which reduces the chance that minor slick spots would persist all day.",
-      "Winds are light (about 3–6 mph Tuesday morning in the provided hourly data), so blowing/drifting snow and major visibility problems are not indicated.",
-      "No NWS hazardous weather outlook product was listed as issued recently for the Grand Rapids office when checked, which is consistent with a low-impact setup."
+      "Forecast is dry through the Tuesday (Dec 1) morning bus hours (no accumulating snow or freezing rain indicated in the supplied hourly forecast).",
+      "Temperatures are near/below freezing overnight (upper 20s to low 30s °F), which can allow isolated slick spots if any pavement is already wet—but the forecast does not show new precipitation to create widespread ice.",
+      "Winds are light (generally a few mph), so blowing/drifting snow and major visibility problems are not expected.",
+      "NWS point forecast near Rockford for Tuesday is mostly cloudy and mild (around low 40s) with no winter hazard highlighted in that forecast update."
     ],
     "timeline": {
-      "conditions_start": "Tue 2026-12-01 ~12:00 a.m. (temps slip to around/below 32°F, so any leftover damp spots could freeze—road conditions are unknown)",
-      "peak_impact_time": "Tue 2026-12-01 ~6:00–8:00 a.m. (coldest part of the school commute window, temps ~30–31°F)",
-      "conditions_improve": "Tue 2026-12-01 ~9:00–11:00 a.m. (temps climb to the mid-30s and then upper 30s/low 40s)"
+      "conditions_start": "No specific hazardous weather is forecast to start overnight into Tue 2026-12-01; the main potential concern window is simply the coldest period near daybreak if any roads are damp (unknown).",
+      "peak_impact_time": "Tue 2026-12-01 05:00–08:00 (bus travel window): temps around 29–31°F, but no new precip forecast.",
+      "conditions_improve": "Tue 2026-12-01 09:00–15:00 as temps rise above freezing into the mid/upper 30s and near 40°F."
     },
-    "decision_rationale": "Based on the hourly forecast you provided for Rockford, MI for Tuesday, December 1, 2026, there is essentially no wintry precipitation forecast during the critical closure decision and travel window (overnight through ~8 a.m.), and temperatures are only modestly below freezing. That combination usually supports school being open, unless real-world road icing is observed.\n\nExternal check (used as supporting evidence, not a decision): The NWS point forecast for Rockford, MI showed Tuesday as mostly cloudy with a high near 41°F and did not highlight winter-storm-type impacts; the page displayed a “Last Update” time of 6:03 pm EST Nov 29, 2026. Source: NWS point forecast page `https://forecast.weather.gov/MapClick.php?lat=43.1273&lon=-85.5575` (forecast page timestamp above). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.1273&lon=-85.5575))\n\nAlso, the NWS Grand Rapids “Hazardous Weather Outlook” page indicated none had been issued recently at the time checked, which supports the idea that no significant hazardous event was expected. Source: NWS GRR HWO page `https://forecast.weather.gov/product.php?issuedby=grr&product=hwo&site=grr`. ([forecast.weather.gov](https://forecast.weather.gov/product.php?issuedby=grr&product=hwo&site=grr))\n\nWhat’s unknown (could still matter): actual road temperatures and whether any surfaces are wet enough to refreeze in shaded/rural spots early Tuesday. This forecast does not include observed road-condition reports for neighborhood bus routes.",
+    "decision_rationale": "Based on the provided hourly forecast for Rockford (local time), precipitation chances are essentially zero overnight and during the Tuesday morning commute, with temps near 30°F and light winds—conditions that typically do not justify a districtwide full-day closure by themselves.\n\nFor an external cross-check, the National Weather Service point forecast very near Rockford (\"2 Miles SW Rockford MI\") was updated at 1:21 pm EST on Nov 30, 2026 and calls for mostly cloudy conditions Tuesday with a high near 41°F and light south winds, with no mention of wintry precipitation in that period (Source: NWS Grand Rapids point forecast page, https://forecast.weather.gov/MapClick.php?lat=43.10894&lon=-85.58715, update time shown on page: 1:21 pm EST Nov 30, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.10894&lon=-85.58715))\n\nWhat we do NOT know from the data provided: whether roads/side streets/bus routes will be wet Monday evening and then refreeze into patchy black ice by early Tuesday. If pavement is dry, the risk is very low; if pavement is wet in spots, there could be localized slick areas, but that still usually points more toward caution/delays than a full-day closure.",
     "alternative_scenarios": [
       {
-        "scenario": "Most likely: dry/mostly dry roads, no winter precip; just a cold start then warming",
+        "scenario": "Unexpected light freezing drizzle or a few hours of light snow develops pre-dawn (not shown in the supplied hourly forecast), creating widespread slick roads for buses.",
+        "probability": 0.03,
+        "impact": "Could raise the chance of a delay or closure, especially if it coincides with 5–8 a.m."
+      },
+      {
+        "scenario": "No precip, and roads are mostly dry; only typical winter cold near 30°F at sunrise.",
         "probability": 0.9,
-        "impact": "School operates normally; isolated slick spots are unlikely to be widespread enough for a districtwide closure."
+        "impact": "Normal operations likely."
       },
       {
-        "scenario": "Patchy morning slick spots from localized refreeze (bridges/shaded roads), despite no new precip",
-        "probability": 0.09,
-        "impact": "Could cause slower bus travel and possibly a delay; still unlikely to justify a full-day, districtwide closure."
-      },
-      {
-        "scenario": "Forecast changes overnight to include accumulating snow or freezing rain near the morning commute",
-        "probability": 0.01,
-        "impact": "This is the main pathway to a full-day closure; probability is low based on the provided hourly forecast."
+        "scenario": "Patchy refreeze/black ice on untreated neighborhood streets from leftover moisture (extent unknown).",
+        "probability": 0.07,
+        "impact": "Could cause scattered slick spots and minor crashes/slowdowns; more consistent with extra caution or possibly a delay than a full-day closure."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Re-check updated forecasts and any new advisories late Monday evening and again early Tuesday morning, since temps are near freezing at bus time.",
-        "Have transportation staff spot-check known bridge/shaded trouble areas early Tuesday; conditions on neighborhood roads are currently unknown from the data provided."
+        "Plan for normal operations, but be ready to message families early if morning spot checks (district transportation staff / local reports) find unexpected widespread slickness.",
+        "If you have staff who assess conditions, focus checks on shaded/bridge areas and neighborhood streets during 5–7 a.m., when temps are near 30°F."
       ],
       "for_residents": [
-        "Plan for a cold start Tuesday morning (around 30–31°F) and allow extra time in case of isolated slick spots on bridges or shaded roads.",
-        "Watch for frost/black ice in the first hour after sunrise, especially on untreated neighborhood streets."
+        "Assume it may be slippery in isolated spots Tuesday morning (especially bridges, shaded roads, and parking lots), even if it looks dry.",
+        "Leave a little extra time for buses/carpools and use caution at bus stops where sidewalks can ice first."
       ],
       "for_authorities": [
-        "If pavement is wet Monday evening, consider targeted overnight spot-treatment on bridges and known shaded slick locations; otherwise widespread treatment may not be necessary based on the no-precip forecast."
+        "If roadway sensors/spotters indicate damp pavement and temps near 30°F toward daybreak, targeted treatment on known trouble spots could prevent patchy icing impacts (exact treatment status is unknown from available data)."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2026-12-01 05:15 AM EST"
+    "next_evaluation_time": "2026-12-01 04:30 EST"
   },
-  "evidenceTimestamp": "2026-11-30T14:22:16.035Z",
-  "timestamp": "2026-11-30T14:23:59.176Z",
+  "evidenceTimestamp": "2026-11-30T18:24:27.085Z",
+  "timestamp": "2026-11-30T18:25:35.885Z",
   "targetDate": "2026-12-01",
   "targetDayName": "Tuesday",
   "daysAhead": 1,
@@ -72,7 +72,7 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-11-30T14:03:28+00:00"
+      "updatedAt": "2026-11-30T18:03:29+00:00"
     },
     "forecast": {
       "forecastday": [
@@ -80,57 +80,13 @@
           "date": "2026-11-30",
           "hour": [
             {
-              "time": "2026-11-30 09:00",
-              "temp_f": 35,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "7 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-11-30 10:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "8 mph",
-              "wind_dir": "WNW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 8
-            },
-            {
-              "time": "2026-11-30 11:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "8 mph",
-              "wind_dir": "NW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 8
-            },
-            {
-              "time": "2026-11-30 12:00",
-              "temp_f": 38,
-              "condition": {
-                "text": "Cloudy"
-              },
-              "wind": "9 mph",
-              "wind_dir": "WNW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 9
-            },
-            {
               "time": "2026-11-30 13:00",
-              "temp_f": 38,
+              "temp_f": 39,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "9 mph",
-              "wind_dir": "WNW",
+              "wind_dir": "W",
               "precipitation_probability_pct": 0,
               "wind_mph": 9
             },
@@ -247,7 +203,7 @@
           ],
           "day": {
             "mintemp_f": 32,
-            "maxtemp_f": 38
+            "maxtemp_f": 39
           }
         },
         {
