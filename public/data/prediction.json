@@ -1,55 +1,58 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 2,
+    "snow_day_probability": 1,
     "confidence_level": "high",
     "primary_factors": [
-      "Temperatures stay well above freezing all night and through the morning (mid/upper 40s °F), so snow/ice on roads is not favored by this forecast.",
-      "Precipitation is forecast to be rain showers starting around the morning commute window (roughly 6–9 a.m.), which can mean wet roads and some reduced visibility, but that alone rarely causes a districtwide full-day closure.",
-      "Winds look modest (about 10–13 mph). No blizzard/drifting snow signal and no extreme cold/wind chill signal in the provided hourly data.",
-      "No weather alerts are included in the supplied forecast."
+      "Temperatures stay well above freezing in your hourly forecast (mid/upper 40s °F during the 6–8 a.m. bus window), so icy roads from freezing rain/refreeze are unlikely based on the information provided.",
+      "Precipitation type is rain (not snow/sleet/freezing rain) through the school morning and day in the supplied hourly forecast.",
+      "NWS Grand Rapids’ Area Forecast Discussion (issued 2:21 PM EST Thu Dec 3, 2026) calls for “soaking rains” Friday but says flooding “should not be an issue,” and lists no Michigan watches/warnings/advisories at that time. Source: NWS GRR AFDGRR, https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=GRR&version=1 (issued 2:21 PM EST 12/03/2026). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=GRR&version=1))",
+      "A possible commute hazard is reduced visibility in rain/fog near the start of school: the same NWS discussion’s aviation section notes visibilities may fall below 3 miles in rain/fog around 12–14Z (about 7–9 AM EST). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=GRR&version=1))",
+      "What’s unknown from the supplied data: actual rainfall rates/total at Rockford-specific neighborhoods, any brief localized ponding on low-lying roads, and real-time early-morning road conditions (treated/untreated side streets)."
     ],
     "timeline": {
-      "conditions_start": "Rain chances increase around 6:00–8:00 a.m. local on Fri 2026-12-04, with likely/ongoing showers late morning through afternoon.",
-      "peak_impact_time": "Around the morning commute (about 7:00–10:00 a.m.) when rain becomes likely and roads may be wet with lower visibility.",
-      "conditions_improve": "Rain chances decrease gradually Friday evening (after about 6:00 p.m.), though scattered showers may linger."
+      "conditions_start": "2026-12-04 06:00",
+      "peak_impact_time": "2026-12-04 07:00-11:00",
+      "conditions_improve": "2026-12-04 16:00-18:00"
     },
-    "decision_rationale": "Based on the supplied hourly forecast for Rockford, MI for Fri 2026-12-04, temperatures remain far above freezing (about 46–47°F during typical 6–8 a.m. bus travel) with precipitation type indicated as rain showers. That points to wet pavement rather than freezing rain, snow accumulation, or flash-freeze conditions. Winds are not strong enough in the forecast to suggest dangerous blowing/drifting snow, and there is no extreme cold exposure risk indicated. Because closures are usually driven by snow/ice and hazardous travel (not just rain), the chance of a districtwide, full-day weather closure looks very low. What’s unknown from the provided data: actual rainfall intensity/amounts and any localized flooding/ponding issues (not given), and real-time road conditions early Friday morning (not observed here).",
+    "decision_rationale": "For Rockford Public Schools (MI) on Fri, Dec 4, 2026: the provided hourly forecast shows a mild, rainy day (temps roughly 46–55°F) with rain chances ramping up during the morning commute and rain continuing through much of the day. With temperatures solidly above freezing during typical decision and bus-travel hours, the usual closure drivers in Michigan—accumulating snow, ice, or a flash-freeze—are not supported by this forecast.\n\nThe main plausible school-morning impacts are slower travel due to wet roads and reduced visibility in heavier rain and/or fog. NWS Grand Rapids explicitly mentions visibilities potentially dropping below 3 miles in rain/fog around 7–9 AM EST, and also describes Friday as a “soaking rain” event; however, that same NWS discussion indicates flooding should not be an issue and shows no active MI advisories at issuance time (2:21 PM EST Thu Dec 3, 2026). Source: NWS GRR Area Forecast Discussion, https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=GRR&version=1 (issued 2:21 PM EST 12/03/2026). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=GRR&version=1))\n\nGiven those factors, a districtwide, full-day closure looks very unlikely; a normal school day with wet-commute caution is the most likely outcome.",
     "alternative_scenarios": [
       {
-        "scenario": "Forecast temperatures end up much colder than shown (near/below 32°F) during 5–8 a.m., turning morning rain into freezing rain/ice on untreated roads.",
-        "probability": 0.03,
-        "impact": "This would sharply increase travel risk and could push toward a delay or closure."
+        "scenario": "Temperatures trend colder than forecast and dip to ~32°F near daybreak (or after rain begins), creating patchy icing on bridges/side streets.",
+        "probability": 0.05,
+        "impact": "Closure probability would rise (potentially into the 10–25% range) because even a light glaze during bus hours can cause widespread problems."
       },
       {
-        "scenario": "Rain is much heavier than implied (brief downpours) leading to widespread ponding/hydroplaning risk during bus hours.",
-        "probability": 0.02,
-        "impact": "Could increase accident risk and lead to a delay; full-day closure still less likely than with ice/snow."
+        "scenario": "Rainfall ends up heavier/faster than expected and produces localized roadway flooding/impassable low spots during the commute.",
+        "probability": 0.05,
+        "impact": "Could push toward delays or a closure if many routes are affected, especially in flood-prone spots."
       },
       {
-        "scenario": "Rain is lighter/more scattered during 6–9 a.m. than forecast.",
-        "probability": 0.25,
-        "impact": "Minimal commute impacts; closure becomes even less likely."
+        "scenario": "Dense fog develops with much lower visibility than currently suggested (worse than a few miles) during 6–8 a.m. travel.",
+        "probability": 0.07,
+        "impact": "Could increase the chance of delays; a full-day closure is still uncommon from fog alone but risk would be higher."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Monitor early-morning temperatures (especially 4–8 a.m.) to confirm they stay well above freezing, since that’s the main condition that would flip this into an ice-risk morning.",
-        "Be prepared for a wet-commute plan (slower bus routes, extra time) if rain is steady around 7–9 a.m."
+        "Plan for normal operations, but message families that morning travel may be slower due to rain.",
+        "Have staff monitor early-morning visibility and any reports of localized flooding; be ready for targeted adjustments if specific areas have problems."
       ],
       "for_residents": [
-        "Plan for wet roads for the morning commute (leave extra time; watch for ponding on low spots).",
-        "Have students use rain gear and keep an eye on messages in case the forecast changes overnight."
+        "Assume wet roads for the morning commute; slow down and leave extra following distance.",
+        "Use headlights in rain/fog and watch for ponding on the roadway (especially near intersections and low spots).",
+        "Send students with rain gear and waterproof footwear/backpack protection."
       ],
       "for_authorities": [
-        "If rain is steady near daybreak, watch typical trouble spots for ponding and ensure signalized intersections/drainage areas are clear (conditions unknown from the forecast alone)."
+        "Monitor for ponding in known trouble spots and clear drains where feasible.",
+        "If fog/low visibility becomes significant near 6–8 a.m., push out timely safety messaging for drivers and bus traffic."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2026-12-04 05:00 local"
+    "next_evaluation_time": "2026-12-04 05:15 EST"
   },
-  "evidenceTimestamp": "2026-12-03T18:28:57.900Z",
-  "timestamp": "2026-12-03T18:29:22.724Z",
+  "evidenceTimestamp": "2026-12-03T23:24:19.959Z",
+  "timestamp": "2026-12-03T23:25:20.775Z",
   "targetDate": "2026-12-04",
   "targetDayName": "Friday",
   "daysAhead": 1,
@@ -72,68 +75,13 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-03T18:21:11+00:00"
+      "updatedAt": "2026-12-03T23:03:29+00:00"
     },
     "forecast": {
       "forecastday": [
         {
           "date": "2026-12-03",
           "hour": [
-            {
-              "time": "2026-12-03 13:00",
-              "temp_f": 53,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "8 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 4,
-              "wind_mph": 8
-            },
-            {
-              "time": "2026-12-03 14:00",
-              "temp_f": 53,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "7 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 4,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-12-03 15:00",
-              "temp_f": 54,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 5,
-              "wind_mph": 5
-            },
-            {
-              "time": "2026-12-03 16:00",
-              "temp_f": 54,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 5,
-              "wind_mph": 3
-            },
-            {
-              "time": "2026-12-03 17:00",
-              "temp_f": 53,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "2 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 6,
-              "wind_mph": 2
-            },
             {
               "time": "2026-12-03 18:00",
               "temp_f": 51,
@@ -203,7 +151,7 @@
           ],
           "day": {
             "mintemp_f": 48,
-            "maxtemp_f": 54
+            "maxtemp_f": 51
           }
         },
         {
