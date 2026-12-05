@@ -1,16 +1,16 @@
 {
   "architecture": "single-forecaster-v1",
-  "probability": 3,
+  "probability": 4,
   "confidence": "moderate",
   "primary_factors": [
-    "Forecast for the Monday (Dec 7) morning commute is above freezing (mid-30s °F around 6–8 a.m.) with little to no precipitation expected in the provided hourly data, which usually means roads are just wet or drying—not icy.",
-    "Main wet-weather period looks to be Sunday daytime/evening (rain with temps well above freezing), with precipitation tapering off late Sunday night—so crews have overnight time to respond if needed (actual treatment status is unknown).",
-    "Only a low-probability window of pre-dawn rain/snow showers is shown (\"slight chance\"), with no signal of accumulating snow, freezing rain, or very low visibility during bus hours in the supplied data.",
-    "Wind and cold exposure don’t look extreme for bus stops Monday morning (wind chill looks roughly mid-20s °F, not near dangerous thresholds).",
-    "Key uncertainty: if temperatures end up a few degrees colder than forecast near daybreak, leftover wet spots could refreeze into patchy black ice on untreated/less-traveled roads (road temperatures/conditions are unknown)."
+    "Forecast is rain on Sunday (Dec 6), then drying overnight with Monday (Dec 7) morning temperatures staying above freezing (around 33–35°F at 6–8 a.m.)",
+    "No snow or freezing rain is shown in the supplied hourly forecast for the Monday morning bus window",
+    "Main risk is **leftover wet pavement** from Sunday’s rain plus patchy colder spots (bridges/low areas) that could briefly hit ~32°F and make isolated slick spots",
+    "Winds Monday morning (~13–14 mph) look breezy but not extreme; wind chills are not near dangerous closure thresholds based on the provided temperatures/winds",
+    "No observed road-condition reports were provided for early Monday; actual slick spots are therefore **unknown** right now"
   ],
-  "decision_rationale": "Based on the supplied hourly forecast for Rockford, MI for Mon, Dec 7, 2026, the highest-risk weather is actually Sunday’s rain (temps mainly in the 40s–50s), not Monday morning. By the school commute window (about 6–8 a.m. Monday), temperatures are forecast in the mid-30s with only a slight chance of rain/snow showers and no freezing rain signal. That points to a normal school day for most routes, with only a small chance of isolated slick spots if the temperature comes in colder than forecast. \n\nExternal check (forecast context, not a decision): NWS Grand Rapids Area Forecast Discussion issued 6:48 AM EST Sat Dec 5, 2026 highlights “soaking rain expected Sunday” and “cooler and dry Monday through Wednesday,” supporting the idea that Monday is mainly a drying/cooldown day rather than an active winter-storm morning (source: NWS GRR AFD, issued 6:48 AM EST Dec 5, 2026, https://forecast.weather.gov/product.php?format=ci&glossary=1&issuedby=GRR&product=AFD&site=NWS&version=1). Also, the NWS point forecast page for Rockford shows Sunday night showers ending before about 1 a.m. and Monday mostly cloudy near the low 40s (source: NWS point forecast page for Rockford, last update shown on page: 11:03 AM EST Dec 3, 2026, https://forecast.weather.gov/MapClick.php?lat=43.1370&lon=-85.5545). \n\nBottom line: With no expected accumulating snow/ice during bus hours, a districtwide full-day closure looks unlikely (3%). What could change this quickly is a colder-than-forecast Monday dawn (≤32°F) plus lingering drizzle/showers, which would raise the black-ice risk on neighborhood roads (those conditions are not confirmed right now).",
-  "timestamp": "2026-12-05T18:22:00.858Z",
+  "decision_rationale": "For a **districtwide, full-day** closure on Monday, Dec 7, 2026, the current forecast signal is weak. In your hourly forecast, precipitation chances drop to near 0% overnight, and the key bus/travel hours (about 6–8 a.m.) are **33–35°F** with no snow/ice indicated—more consistent with a normal school day than a full closure. The one meaningful concern is **refreezing of leftover wet pavement** from Sunday’s rain if temperatures dip to ~32°F in a few spots before dawn; that could create localized slick patches, but that scenario more often leads to caution or a possible delay than a districtwide full-day shutdown.\n\nExternal check: NWS Grand Rapids point forecast for Rockford indicates **showers Sunday, ending before about 1 a.m., with a low around 36°F Sunday night and partly sunny Monday near 42°F** (weather.gov point forecast page; last update shown on the page: **9:06 pm EST Dec 3, 2026**). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?CityName=Rockford&e=0&site=GRR&state=MI&textField1=43.1262&textField2=-85.5566))",
+  "timestamp": "2026-12-05T23:20:05.784Z",
   "targetDate": "2026-12-07",
   "targetDayName": "Monday",
   "daysAhead": 2,
