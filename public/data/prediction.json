@@ -1,68 +1,72 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 7,
+    "snow_day_probability": 2,
     "confidence_level": "moderate",
     "primary_factors": [
-      "Most precipitation is forecast to end well before Monday morning; only a *slight* chance of snow showers around 5–6 AM.",
-      "Temperatures are forecast to hover near freezing during bus hours (about 34°F at 6–7 AM, near 32°F by 8 AM), so **patchy refreeze/black ice is possible** if roads stay wet from Sunday’s rain.",
-      "Winds look breezy (roughly 14–18 mph with higher gusts), but with little/no falling snow expected Monday morning, widespread blowing/drifting snow is unlikely.",
-      "No strong signal here for heavy snow, freezing rain, or extreme wind chills during the Monday morning commute."
+      "Forecast is mainly rain Sunday, then drying out overnight with no meaningful accumulating snow shown for Monday morning.",
+      "Early-morning temperatures hover right around freezing (near 32°F), so a few slick spots from leftover wet pavement are possible, but this is not a confirmed road condition.",
+      "NWS point forecast for Rockford shows only a 10% chance of snow showers before 7am Monday and indicates little or no snow accumulation expected (no freezing rain signal in that forecast).",
+      "Winds are breezy overnight into Monday morning, which can help dry roads but can also cool bridge decks faster; visibility problems (heavy snow/fog) are not strongly indicated for the bus window.",
+      "No districtwide power-outage or extreme cold/wind-chill hazard is indicated by the supplied hourly forecast; bus-hour wind chills are not near the −20°F level."
     ],
     "timeline": {
-      "conditions_start": "Potential slick-spot risk begins late Sunday night into early Monday as temperatures fall toward freezing (late 2026-12-06 into early 2026-12-07).",
-      "peak_impact_time": "Highest concern window for the school commute: about 6:00–8:00 AM Monday (2026-12-07), when temperatures are closest to freezing and any leftover wet pavement could refreeze.",
-      "conditions_improve": "After about 8:00–10:00 AM Monday as temperatures rise a bit above freezing and skies trend partly sunny."
+      "conditions_start": "Sun 2026-12-06 evening into overnight: roads may stay wet after rain, then temperatures trend down toward freezing.",
+      "peak_impact_time": "Mon 2026-12-07 ~06:00–08:00: greatest chance of patchy slick spots if any standing water freezes on untreated surfaces/bridges.",
+      "conditions_improve": "Mon 2026-12-07 after ~09:00 as temperatures climb a few degrees above freezing and any early slick spots diminish."
     },
-    "decision_rationale": "Based on the supplied hourly forecast, Monday (2026-12-07) does **not** look like a classic snow/ice-storm closure setup for Rockford. The bigger issue is a *possible* early-morning slick-spot situation: Sunday features widespread rain, then temperatures fall into the mid-30s overnight and touch ~32°F around 8 AM Monday, which can allow untreated wet spots (especially bridges/overpasses and shaded back roads) to refreeze.\n\nHowever, the forecast precipitation during bus hours is low (only a slight chance of snow showers around 5–6 AM, then drying), and there is no forecast signal here for significant accumulating snow, freezing rain, or dangerously low wind chills during the commute. The NWS Grand Rapids Area Forecast Discussion (issued 3:31 AM EST Sun Dec 6, 2026) highlights soaking rain today and then **cooler/dry weather Monday–Wednesday**, which supports a lower closure risk for Monday. The NWS digital hourly forecast for Rockford updated 9:03 AM EST Sun Dec 6, 2026 shows temperatures near freezing around 8 AM Monday with low precipitation chances, matching the provided hour-by-hour data.\n\nWhat’s *unknown from the data provided*: actual road wetness/road temperatures before dawn Monday, and whether any refreeze becomes widespread vs. just patchy. Because that uncertainty could matter, I’m keeping the closure probability above “near-zero,” but still low overall.\n\nExternal evidence used (available by the forecast issue time):\n\n- NWS Grand Rapids Area Forecast Discussion (AFD), issued 3:31 AM EST Sun Dec 6, 2026:\n  ```\n  https://forecast.weather.gov/product.php?format=txt&glossary=1&issuedby=GRR&product=AFD&site=LCH&version=1\n  ```\n- NWS Rockford, MI digital hourly forecast (NDFD), last update 9:03 AM EST Sun Dec 6, 2026:\n  ```\n  https://forecast.weather.gov/MapClick.php?FcstType=digital&lat=43.12&lg=english&lon=-85.56&unit=1\n  ```",
+    "decision_rationale": "Based on the supplied hourly forecast, rain tapers off overnight with temperatures near 34°F at 6am, 33°F at 7am, and about 32°F at 8am. That setup can create *some* risk of patchy black ice (especially on bridges, shaded spots, and less-traveled roads) if pavement stays wet and surface temps dip to/below freezing, but this is a predicted hazard—not an observed road condition. With no accumulating snow shown for the commute and no freezing-rain signal in the provided data, a full-day, districtwide closure for Rockford Public Schools on Mon 2026-12-07 looks unlikely.\n\nExternal check (forecast evidence): NWS point forecast for Rockford, MI (updated 4:11 AM EST Sun Dec 6, 2026) shows “A 10 percent chance of snow showers before 7am” on Monday and notes “Little or no snow accumulation expected” overnight, with a low around 32°F. Source: `https://forecast.weather.gov/MapClick.php?lat=43.1273&lon=-85.5575` (NWS update time shown on page). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.1273&lon=-85.5575&utm_source=openai))\n\nContext from NWS Grand Rapids forecast discussion (issued early Sun Dec 6, 2026) also supports a cooler/drier pattern for Monday after the rain event. Source: `https://forecast.weather.gov/product.php?issuedby=GRR&product=AFD` (AFDGRR). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=AFD&site=LZK&version=1&utm_source=openai))\n\nUnknowns that matter: actual overnight pavement temps, whether there is standing water on neighborhood streets/bus routes, and any brief freezing drizzle or a quicker drop below 32°F. Those could raise the risk of morning crashes and push the district toward a delay—but with the current forecast, they do not strongly support a full-day closure.",
     "alternative_scenarios": [
       {
-        "scenario": "Colder-than-forecast early morning (temps dip a few degrees below freezing earlier/longer) AND roads remain wet from Sunday rain, causing widespread black ice on neighborhood roads and bus routes.",
-        "probability": 0.15,
-        "impact": "Closure risk would rise (or a delay becomes more likely) due to broader slick travel at 6–8 AM."
+        "scenario": "Temperatures stay 33–36°F through the bus window and roads dry well overnight (minimal slick spots).",
+        "probability": 0.6,
+        "impact": "Schools operate normally; closure extremely unlikely."
       },
       {
-        "scenario": "Rain ends earlier and surfaces dry out more overnight (or temps stay 34–36°F through the commute), limiting icing to only a few isolated spots.",
-        "probability": 0.55,
-        "impact": "Very low closure risk; normal schedule likely, with only routine winter cautious driving."
+        "scenario": "Temps briefly dip to 30–31°F near daybreak with leftover wet pavement on neighborhood streets/bridge decks (patchy black ice).",
+        "probability": 0.33,
+        "impact": "Higher chance of a 1–2 hour delay or extra caution; still usually not a full-day closure by itself."
+      },
+      {
+        "scenario": "Unexpected freezing drizzle or a quick burst of snow showers around 5–7am creates widespread slick travel and reduced traction.",
+        "probability": 0.07,
+        "impact": "Could push toward a delay or (less likely) a closure if conditions become widespread before decisions are made."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Re-check the latest NWS hourly forecast and any local statements early Monday morning (before 5–6 AM).",
-        "If temps are at/under 32°F near daybreak, treat the situation as a *potential patchy-ice commute* problem (especially bridges/overpasses), even if it isn’t snowing.",
-        "If slick conditions are reported as widespread (not just isolated), a delay would typically address the main risk window better than a full-day closure."
+        "Focus overnight monitoring on whether temps actually fall below freezing before ~6–8am (especially after rain) and whether any wintry precipitation develops near daybreak.",
+        "If slick spots become widespread before morning routes, a delay is more plausible than a full-day closure given the forecast trend to improve after sunrise.",
+        "Communicate that the main concern (if any) is patchy morning ice rather than heavy snow accumulation."
       ],
       "for_residents": [
-        "Plan a few extra minutes Monday morning in case there are slick spots from refreeze.",
-        "Be extra careful on bridges/overpasses and shaded roads around 6–8 AM.",
-        "Dress for a breezy morning at bus stops (it will feel colder than the thermometer), but this does not appear to be an extreme wind-chill event."
+        "Plan for a potentially slick first drive/walk Monday morning (bridges, shaded areas, and less-traveled roads).",
+        "Give buses and cars extra stopping distance; assume some sidewalks/steps could refreeze near daybreak if they stayed wet.",
+        "Have a backup plan for a possible delay, even though a full-day closure looks unlikely."
       ],
       "for_authorities": [
-        "Monitor overnight pavement/road temperatures and watch for refreeze risk near/just after sunrise.",
-        "Prioritize bridges/overpasses and known slick-spot locations if temperatures reach freezing around commute time."
+        "If feasible, prioritize monitoring/spot-treating known trouble areas (bridge decks, hills, curves) during the pre-dawn hours where wet pavement could refreeze.",
+        "Share any early-morning spot reports (slick intersections/bridges) quickly, since conditions could vary neighborhood-to-neighborhood."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2026-12-07 05:00 EST"
+    "next_evaluation_time": "Mon 2026-12-07 04:30 AM EST"
   },
-  "evidenceTimestamp": "2026-12-06T14:19:47.528Z",
-  "timestamp": "2026-12-06T14:21:07.005Z",
+  "evidenceTimestamp": "2026-12-06T18:21:12.436Z",
+  "timestamp": "2026-12-06T18:22:05.490Z",
   "targetDate": "2026-12-07",
   "targetDayName": "Monday",
   "daysAhead": 1,
   "location": "Rockford, Michigan",
   "morningWeather": {
     "snowInches": null,
-    "overnightLowF": 34,
+    "overnightLowF": 35,
     "overnightFeelsLikeF": null,
     "morningHighF": 34,
-    "maxWindMph": 18,
+    "maxWindMph": 17,
     "minVisibilityMiles": null,
     "iceType": null,
-    "alerts": [
-      "Special Weather Statement issued December 6 at 7:38AM EST by NWS Grand Rapids MI"
-    ]
+    "alerts": []
   },
   "raw_weather_data": {
     "location": {
@@ -72,7 +76,7 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-06T14:03:29+00:00"
+      "updatedAt": "2026-12-06T18:03:30+00:00"
     },
     "forecast": {
       "forecastday": [
@@ -80,168 +84,124 @@
           "date": "2026-12-06",
           "hour": [
             {
-              "time": "2026-12-06 09:00",
-              "temp_f": 48,
-              "condition": {
-                "text": "Chance Rain Showers"
-              },
-              "wind": "6 mph",
-              "wind_dir": "ESE",
-              "precipitation_probability_pct": 38,
-              "wind_mph": 6
-            },
-            {
-              "time": "2026-12-06 10:00",
-              "temp_f": 49,
-              "condition": {
-                "text": "Rain Showers"
-              },
-              "wind": "6 mph",
-              "wind_dir": "ESE",
-              "precipitation_probability_pct": 85,
-              "wind_mph": 6
-            },
-            {
-              "time": "2026-12-06 11:00",
+              "time": "2026-12-06 13:00",
               "temp_f": 51,
               "condition": {
-                "text": "Rain Showers"
+                "text": "Rain"
               },
-              "wind": "7 mph",
-              "wind_dir": "ESE",
-              "precipitation_probability_pct": 100,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-12-06 12:00",
-              "temp_f": 52,
-              "condition": {
-                "text": "Rain Showers"
-              },
-              "wind": "7 mph",
-              "wind_dir": "ESE",
-              "precipitation_probability_pct": 100,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-12-06 13:00",
-              "temp_f": 52,
-              "condition": {
-                "text": "Rain Showers"
-              },
-              "wind": "7 mph",
+              "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 100,
-              "wind_mph": 7
+              "precipitation_probability_pct": 98,
+              "wind_mph": 8
             },
             {
               "time": "2026-12-06 14:00",
               "temp_f": 52,
               "condition": {
-                "text": "Rain Showers"
+                "text": "Rain"
               },
-              "wind": "6 mph",
-              "wind_dir": "E",
+              "wind": "8 mph",
+              "wind_dir": "NE",
               "precipitation_probability_pct": 95,
-              "wind_mph": 6
+              "wind_mph": 8
             },
             {
               "time": "2026-12-06 15:00",
               "temp_f": 53,
               "condition": {
-                "text": "Rain Showers"
+                "text": "Rain"
               },
-              "wind": "6 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 87,
-              "wind_mph": 6
+              "wind": "7 mph",
+              "wind_dir": "ENE",
+              "precipitation_probability_pct": 91,
+              "wind_mph": 7
             },
             {
               "time": "2026-12-06 16:00",
               "temp_f": 52,
               "condition": {
-                "text": "Rain Showers"
+                "text": "Rain"
               },
-              "wind": "6 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 94,
-              "wind_mph": 6
+              "wind": "7 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 88,
+              "wind_mph": 7
             },
             {
               "time": "2026-12-06 17:00",
               "temp_f": 52,
               "condition": {
-                "text": "Rain Showers"
+                "text": "Rain"
               },
               "wind": "7 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 94,
+              "precipitation_probability_pct": 84,
               "wind_mph": 7
             },
             {
               "time": "2026-12-06 18:00",
-              "temp_f": 51,
+              "temp_f": 52,
               "condition": {
-                "text": "Rain Showers Likely"
+                "text": "Rain"
               },
               "wind": "10 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 63,
+              "wind_dir": "NW",
+              "precipitation_probability_pct": 81,
               "wind_mph": 10
             },
             {
               "time": "2026-12-06 19:00",
               "temp_f": 50,
               "condition": {
-                "text": "Rain Showers Likely"
+                "text": "Light Rain"
               },
-              "wind": "12 mph",
-              "wind_dir": "NNW",
-              "precipitation_probability_pct": 72,
-              "wind_mph": 12
+              "wind": "13 mph",
+              "wind_dir": "NW",
+              "precipitation_probability_pct": 77,
+              "wind_mph": 13
             },
             {
               "time": "2026-12-06 20:00",
-              "temp_f": 48,
+              "temp_f": 49,
               "condition": {
-                "text": "Chance Rain Showers"
+                "text": "Light Rain Likely"
               },
               "wind": "14 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 49,
+              "precipitation_probability_pct": 66,
               "wind_mph": 14
             },
             {
               "time": "2026-12-06 21:00",
               "temp_f": 47,
               "condition": {
-                "text": "Rain Showers Likely"
+                "text": "Light Rain Likely"
               },
-              "wind": "14 mph",
+              "wind": "15 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 70,
-              "wind_mph": 14
+              "precipitation_probability_pct": 56,
+              "wind_mph": 15
             },
             {
               "time": "2026-12-06 22:00",
               "temp_f": 45,
               "condition": {
-                "text": "Rain Showers Likely"
+                "text": "Chance Light Rain"
               },
-              "wind": "15 mph",
+              "wind": "16 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 15
+              "precipitation_probability_pct": 45,
+              "wind_mph": 16
             },
             {
               "time": "2026-12-06 23:00",
               "temp_f": 43,
               "condition": {
-                "text": "Chance Rain Showers"
+                "text": "Chance Light Rain"
               },
               "wind": "16 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 45,
+              "precipitation_probability_pct": 34,
               "wind_mph": 16
             }
           ],
@@ -255,35 +215,35 @@
           "hour": [
             {
               "time": "2026-12-07 00:00",
-              "temp_f": 42,
+              "temp_f": 41,
               "condition": {
-                "text": "Slight Chance Rain Showers"
+                "text": "Slight Chance Light Rain"
               },
-              "wind": "15 mph",
+              "wind": "16 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 19,
-              "wind_mph": 15
+              "precipitation_probability_pct": 24,
+              "wind_mph": 16
             },
             {
               "time": "2026-12-07 01:00",
-              "temp_f": 40,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "15 mph",
-              "wind_dir": "NW",
-              "precipitation_probability_pct": 8,
-              "wind_mph": 15
-            },
-            {
-              "time": "2026-12-07 02:00",
               "temp_f": 39,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "16 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 13,
+              "wind_mph": 16
+            },
+            {
+              "time": "2026-12-07 02:00",
+              "temp_f": 38,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "16 mph",
+              "wind_dir": "NW",
+              "precipitation_probability_pct": 7,
               "wind_mph": 16
             },
             {
@@ -303,43 +263,43 @@
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "18 mph",
+              "wind": "17 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 10,
-              "wind_mph": 18
+              "precipitation_probability_pct": 4,
+              "wind_mph": 17
             },
             {
               "time": "2026-12-07 05:00",
-              "temp_f": 34,
+              "temp_f": 35,
               "condition": {
-                "text": "Slight Chance Snow Showers"
+                "text": "Mostly Cloudy"
               },
               "wind": "17 mph",
               "wind_dir": "NW",
-              "precipitation_probability_pct": 20,
+              "precipitation_probability_pct": 2,
               "wind_mph": 17
             },
             {
               "time": "2026-12-07 06:00",
               "temp_f": 34,
               "condition": {
-                "text": "Slight Chance Snow Showers"
+                "text": "Partly Sunny"
               },
-              "wind": "14 mph",
+              "wind": "16 mph",
               "wind_dir": "WNW",
-              "precipitation_probability_pct": 15,
-              "wind_mph": 14
+              "precipitation_probability_pct": 14,
+              "wind_mph": 16
             },
             {
               "time": "2026-12-07 07:00",
-              "temp_f": 34,
+              "temp_f": 33,
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "14 mph",
+              "wind": "15 mph",
               "wind_dir": "WNW",
-              "precipitation_probability_pct": 10,
-              "wind_mph": 14
+              "precipitation_probability_pct": 0,
+              "wind_mph": 15
             },
             {
               "time": "2026-12-07 08:00",
@@ -520,23 +480,13 @@
           ],
           "day": {
             "mintemp_f": 32,
-            "maxtemp_f": 42
+            "maxtemp_f": 41
           }
         }
       ]
     },
     "alerts": {
-      "alert": [
-        {
-          "event": "Special Weather Statement",
-          "headline": "Special Weather Statement issued December 6 at 7:38AM EST by NWS Grand Rapids MI",
-          "severity": "Moderate",
-          "areas": "Mason; Lake; Osceola; Clare; Oceana; Newaygo; Mecosta; Isabella; Muskegon; Montcalm; Gratiot; Ottawa; Kent; Ionia; Clinton; Allegan; Barry; Eaton; Ingham; Van Buren; Kalamazoo; Calhoun; Jackson",
-          "effective": "2026-12-06T07:38:00-05:00",
-          "expires": "2026-12-06T13:00:00-05:00",
-          "desc": "Fog is widespread across the area this morning. Some locally dense\nareas will be possible along the I-94 corridor and across Central\nLower Michigan this morning.\n\nThe fog is expected to slightly diminish across the south as rain\nmoves in. Fog across Northern areas may hold in through much of the\nday.\n\nThe main thing with fog is to give yourself some extra time to travel\nto a destination. Slowing down, and leaving extra room between your\nvehicle and other vehicles in front of you will help mitigate the\nmain hazards with fog."
-        }
-      ]
+      "alert": []
     }
   }
 }
