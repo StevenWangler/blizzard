@@ -1,18 +1,19 @@
 {
   "architecture": "single-forecaster-v1",
   "probability": 2,
-  "confidence": "moderate",
+  "confidence": "high",
   "primary_factors": [
-    "Your hourly forecast shows no snow or freezing rain during the overnight and morning bus window (about 6–8 AM), with precipitation chances near 0–2% through late morning.",
-    "Temperatures are near freezing at daybreak (around 30–32°F), so any leftover wet spots could freeze, but the forecast does not show new precipitation creating widespread glaze.",
-    "Winds are light (around 3–7 mph), so drifting/blowing snow and whiteout visibility do not look like issues.",
-    "A newer NWS Grand Rapids Area Forecast Discussion (issued 12:06 PM EST Wed Dec 9, 2026) emphasizes the next meaningful precipitation chance mainly Thursday night, which supports a generally “dry school day” idea.",
-    "An older NWS Kent County zone forecast (last update 6:51 PM EST Tue Dec 8, 2026) mentions a chance of mixed precip/freezing rain Thursday morning, which—if it occurred—would raise the risk. This inconsistency is why an update check matters."
+    "No snow is forecast during the overnight or 6–8 a.m. bus window (precip chances near 0–1% Friday morning in the supplied hourly forecast).",
+    "Temperatures are near/just above freezing Friday morning (about 31–33°F), but with dry weather expected—so widespread slick roads are not predicted.",
+    "Only a *slight chance* of rain is shown Thursday evening (roughly 6–9 p.m.) while temperatures are well above freezing (~39–41°F), limiting ice risk at the time it falls.",
+    "Winds are light (generally 3–6 mph) with good visibility implied by “mostly sunny/partly sunny,” so blowing/drifting snow and whiteouts are not concerns.",
+    "Cold exposure/wind chills are not extreme for bus stops (no evidence of dangerous wind chills in the provided forecast).",
+    "Main uncertainty: if any evening rain actually occurs and some untreated surfaces later cool to ~31–32°F, patchy black ice could form on bridges/parking lots/side streets; road conditions are unknown at the issue time."
   ],
-  "decision_rationale": "Based on the hourly forecast you provided, Thursday morning (Dec 10) looks mostly dry with light winds and temperatures right around freezing, then warming into the upper 30s/low 40s—conditions that usually do not support a districtwide, full-day closure by themselves. The main potential hazard would be patchy black ice on untreated surfaces, but the forecast does not show a morning precipitation event that would typically create widespread icing. \n\nExternal check (forecast evidence, not a decision): The National Weather Service Grand Rapids Area Forecast Discussion issued 12:06 PM EST Wed Dec 9, 2026 indicates the next precipitation chance is mainly Thursday night (URL in code: `https://forecast.weather.gov/product.php?format=ci&issuedby=GRR&product=AFD`). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=ci&issuedby=GRR&product=AFD&site=NWS&version=1&utm_source=openai)) However, an older NWS Kent County zone forecast last updated 6:51 PM EST Tue Dec 8, 2026 describes Thursday as having a chance of rain/snow and possibly freezing rain in the morning (URL in code: `https://marine.weather.gov/MapClick.php?FcstType=text&TextType=1&zoneid=MIZ057`). ([marine.weather.gov](https://marine.weather.gov/MapClick.php?FcstType=text&TextType=1&zoneid=MIZ057)) \n\nBecause those two NWS products don’t fully agree on *morning* precip type/timing, and because even a small amount of freezing rain at 6–8 AM could change the outcome, I’m keeping the estimate low but not zero. Road conditions on neighborhood streets and rural bus routes are unknown right now (no direct observations provided).",
-  "timestamp": "2026-12-09T23:21:30.108Z",
-  "targetDate": "2026-12-10",
-  "targetDayName": "Thursday",
+  "decision_rationale": "Based on the provided hourly forecast for Rockford, MI for Thu evening through Fri (2026-12-11), there is no accumulating snow, no freezing rain, and no precipitation expected during the key school travel hours (about 6–8 a.m.). Temperatures sit near freezing early Friday (around 31–33°F) with light winds and sunshine, which usually supports normal operations. The only meaningful risk signal here is *conditional*: a small chance of rain Thursday evening could leave wet pavement that later cools to near/below freezing, creating isolated slick spots—however the forecast precipitation chances are low and there is no direct evidence (at this issue time) of hazardous road conditions. External check (forecast support, but potentially stale): NWS point forecast for Rockford (page “Last Update: 4:03 pm EST Dec 7, 2026”) shows a quiet pattern into Friday (“Partly sunny, with a high near 43” and Thursday night low around 30), which is consistent with the low-hazard setup described above. Source: NWS Rockford point forecast page, forecast.weather.gov/MapClick.php?FcstType=text&lat=43.1153&lon=-85.5523 (last update time shown on page: 4:03 pm EST Dec 7, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=text&lat=43.1153&lg=en&lon=-85.5523&unit=0))",
+  "timestamp": "2026-12-10T14:26:20.272Z",
+  "targetDate": "2026-12-11",
+  "targetDayName": "Friday",
   "daysAhead": 1,
   "location": "Rockford, Michigan",
   "collaboration": null
