@@ -1,56 +1,55 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 4,
+    "snow_day_probability": 3,
     "confidence_level": "moderate",
     "primary_factors": [
-      "Forecast has no meaningful precipitation during bus/commute hours (about 6–8 a.m.) on Mon 12/14; snow chances don’t show up until later in the day (around/after early afternoon in the supplied hourly forecast).",
-      "Temperatures are below freezing early Monday morning (upper 20s), which can allow slick spots if any pavement is still wet; however, whether roads will actually be wet/icy at daybreak is unknown from the data provided.",
-      "Winds look light Monday morning, so blowing/drifting snow and major visibility issues are not indicated in the provided forecast.",
-      "Cold exposure/wind chill does not look extreme (no evidence here of bus-hour wind chills at or below −20°F). NWS point/temperature guidance for Rockford shows temps around 30°F early Monday. ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=PFM&site=LZK&version=2))"
+      "No wintry precipitation is forecast during the main commute/bus window (about 6–8 a.m. Monday) in the supplied hourly forecast (temps ~27–28°F, very light wind, very low precip chances).",
+      "Any snow chances look to begin after school is already in session (mainly after early afternoon), which is much weaker evidence for a *full-day* closure than snow/ice during the morning commute.",
+      "Potential “refreeze/black ice” risk exists because rain is forecast earlier Sunday, then temperatures drop below freezing Sunday night into Monday morning—but actual road wetness, spot icing, and treatment status are unknown.",
+      "No extreme cold/wind is indicated (winds around 1–3 mph Monday morning), so dangerous wind chills are not a key driver here."
     ],
     "timeline": {
-      "conditions_start": "Sun 12/13 late evening into Mon 12/14 early morning: temps fall to/below freezing (potential for refreeze if pavement is wet).",
-      "peak_impact_time": "Mon 12/14 ~6–8 a.m. (mainly a potential black-ice window if there’s leftover moisture). A secondary, lower-confidence impact window is Mon afternoon/evening if snow showers develop.",
-      "conditions_improve": "Mon 12/14 late morning: temperatures trend upward (near/freezing into the 30s), which would typically reduce ice risk if roads can warm and/or are treated."
+      "conditions_start": "Possible spot refreeze risk begins late Sunday night into early Monday (12/14) as temperatures fall below 32°F after Sunday’s rain chances.",
+      "peak_impact_time": "Mon 12/14, about 6–8 a.m. (bus/commute time) *if* any untreated wet spots refreeze.",
+      "conditions_improve": "Mid-morning Monday as daylight increases and temps slowly rise (still near/below freezing early), and as any slick spots would typically be easier to identify/treat—actual improvement depends on whether roads are icy (unknown)."
     },
-    "decision_rationale": "For a *full-day* closure on Monday, December 14, 2026, the forecast evidence (as of the Friday, December 11 issue time) points to a normal winter morning rather than a high-impact event. Your hourly forecast shows very low precipitation chances around daybreak Monday with calm winds, then only “chance snow showers” beginning early afternoon. That timing is generally weak evidence for a districtwide full-day closure by itself.\n\nThe main thing that could still create trouble for the morning commute is *refreezing*: temperatures dip to the upper 20s before/around sunrise Monday, so any untreated wet pavement could become icy. But whether roads will be wet, treated, or already dry at that time is **unknown** from the provided forecast.\n\nExternal check used: NWS Rockford point forecast page confirms the forecast is being carried out several days (valid through Dec 17) and shows the local update time (11:03 AM EST Fri Dec 11, 2026). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?CityName=Rockford&lat=43.1262&lon=-85.5566&site=GRR&state=MI)) NWS point/temperature guidance (PFM output including Rockford period) supports early-Monday temps near 30°F and no extreme wind chills. ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=GRR&product=PFM&site=LZK&version=2))\n\nBecause the most likely hazards (if any) are localized slick spots rather than a heavy, commuting-hour snow/ice storm, the best estimate is a low closure probability.",
+    "decision_rationale": "Based on the provided hourly forecast, Monday (12/14) morning is cold but looks quiet: around 27–30°F with very light winds and only low precipitation chances through the commute window, which usually does not support a districtwide full-day closure by itself. The main weather concern would be leftover wet pavement from earlier rain (forecast mainly overnight into early Sunday) that could refreeze Sunday night into Monday morning; however, whether pavement is still wet in the early morning, and whether there are icy patches on neighborhood/bus-route roads, is unknown from the data provided.\n\nExternal check used: NWS point forecast for Rockford, MI (National Weather Service Grand Rapids forecast area), last updated 3:03 PM EST Fri Dec 11, 2026. It shows Sunday night low near 27°F and ‘a 40 percent chance of snow showers after 1pm’ Monday—supporting the idea that any snow is more likely later in the day rather than during the early commute. URL: https://forecast.weather.gov/MapClick.php?FcstType=digital&FcstType=text&lat=43.1262&lg=english&lon=-85.5566 . ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=digital&FcstType=text&lat=43.1262&lg=english&lon=-85.5566))",
     "alternative_scenarios": [
       {
-        "scenario": "Snow/ice shifts earlier: steadier snow or a glaze of freezing rain develops overnight Sunday into the Monday 4–9 a.m. window (not shown in your hourly forecast, but possible at 3 days out).",
-        "probability": 0.22,
-        "impact": "Closure probability would rise substantially (delayed start or full-day closure becomes more plausible) due to widespread slick roads during bus travel."
+        "scenario": "Rain/showers linger longer on Sunday than currently forecast, leaving more wet pavement that refreezes widely early Monday (more patchy ice on side roads).",
+        "probability": 0.2,
+        "impact": "Closure probability would rise (especially for morning travel), and a delay/closure would become more plausible."
       },
       {
-        "scenario": "Dry overnight + treated roads: pavement dries Sunday evening and there’s little/no refreeze despite subfreezing air temps.",
-        "probability": 0.55,
-        "impact": "Very low closure risk; most impacts would be minor (patchy slick spots mainly on bridges/side streets)."
+        "scenario": "Snow showers arrive earlier than forecast (before or during 6–8 a.m.) with quick accumulation and reduced visibility.",
+        "probability": 0.1,
+        "impact": "Closure probability would rise significantly compared with the current forecast, because the hazard hits the bus window."
       },
       {
-        "scenario": "Afternoon snow showers become more organized/heavier than expected (after school has started).",
-        "probability": 0.23,
-        "impact": "More likely to affect afternoon commute or lead to an early release than a full-day closure decided in the early morning."
+        "scenario": "Most roads dry out Sunday afternoon/evening and there is little to no refreeze; Monday stays dry through the commute.",
+        "probability": 0.7,
+        "impact": "Closure probability would drop to very low; a normal school day is most likely."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Plan for a normal opening, but keep an eye on any update that moves precipitation into the overnight/early-morning window.",
-        "Have a contingency ready for an afternoon deterioration (messaging, activities, dismissal plans) if snow showers increase later Monday."
+        "Re-check updated forecasts Sunday evening (12/13) and very early Monday (12/14) for any shift toward morning snow or freezing drizzle.",
+        "If rain occurs Sunday, assume refreeze is possible and plan for slick-spot checks around typical trouble areas (bridges, shaded roads)—actual conditions will need to be verified locally."
       ],
       "for_residents": [
-        "Assume it could be slick in spots Monday morning (especially bridges and shaded roads) because temps are below freezing, even if it isn’t snowing.",
-        "Leave extra time for the Monday morning drive and watch for sudden icy patches (black ice risk is possible, but not confirmed)."
+        "Plan for possible slick spots Monday morning even if it’s not snowing (especially bridges/driveways).",
+        "Leave extra time for buses/commutes and watch for changing conditions near 6–8 a.m."
       ],
       "for_authorities": [
-        "Focus monitoring on the pre-dawn through 8 a.m. period for any refreeze reports; impacts, if they occur, would likely be localized rather than storm-wide.",
-        "Reassess Monday afternoon/evening if snow showers trend stronger or more widespread than currently indicated."
+        "If rain happens Sunday, prioritize messaging/monitoring for overnight refreeze risk into early Monday; conditions on local roads will matter more than highways for school transportation."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "Sun 2026-12-13 20:00 EST"
+    "next_evaluation_time": "2026-12-13 20:00 EST"
   },
-  "evidenceTimestamp": "2026-12-11T18:26:38.994Z",
-  "timestamp": "2026-12-11T18:27:36.445Z",
+  "evidenceTimestamp": "2026-12-11T23:22:09.040Z",
+  "timestamp": "2026-12-11T23:22:55.685Z",
   "targetDate": "2026-12-14",
   "targetDayName": "Monday",
   "daysAhead": 3,
@@ -73,68 +72,13 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-11T18:21:13+00:00"
+      "updatedAt": "2026-12-11T23:03:28+00:00"
     },
     "forecast": {
       "forecastday": [
         {
           "date": "2026-12-11",
           "hour": [
-            {
-              "time": "2026-12-11 13:00",
-              "temp_f": 40,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "8 mph",
-              "wind_dir": "WNW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 8
-            },
-            {
-              "time": "2026-12-11 14:00",
-              "temp_f": 40,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "8 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 8
-            },
-            {
-              "time": "2026-12-11 15:00",
-              "temp_f": 40,
-              "condition": {
-                "text": "Sunny"
-              },
-              "wind": "7 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-12-11 16:00",
-              "temp_f": 40,
-              "condition": {
-                "text": "Sunny"
-              },
-              "wind": "7 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
-            },
-            {
-              "time": "2026-12-11 17:00",
-              "temp_f": 38,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "5 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 5
-            },
             {
               "time": "2026-12-11 18:00",
               "temp_f": 35,
@@ -204,7 +148,7 @@
           ],
           "day": {
             "mintemp_f": 31,
-            "maxtemp_f": 40
+            "maxtemp_f": 35
           }
         },
         {
