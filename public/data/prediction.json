@@ -1,56 +1,58 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 5,
+    "snow_day_probability": 4,
     "confidence_level": "moderate",
     "primary_factors": [
-      "Snow in the forecast looks mainly like an AFTERNOON event (most likely after ~1 PM), not during the 6–8 AM bus/commute window.",
-      "Expected snow amounts for Monday daytime are light (NWS indicates less than 1 inch possible during the day).",
-      "Temperatures around 28°F at bus time with very light wind: cold, but not extreme wind-chill danger.",
-      "No forecast signal here for freezing rain, high winds/drifting, or very low visibility during the morning commute.",
-      "Potential “refreeze/black ice” risk Monday morning is UNCERTAIN: it depends on whether roads stay wet Sunday night; the forecast does not confirm wet pavement or freezing drizzle at that time."
+      "Forecast snow is mainly expected AFTER the morning commute (after ~1pm Monday), so 6–8 a.m. bus travel looks mostly unaffected in the forecast provided.",
+      "NWS Rockford point forecast calls for snow likely mainly after 1pm Monday, with less than 1 inch possible during the day (minor daytime accumulation).",
+      "Winds are light Monday morning in the supplied hourly forecast (around 1–3 mph), so blowing/drifting snow and low visibility are not strongly supported.",
+      "Temperatures are below freezing early Monday (upper 20s). If any pavement is still wet from earlier rain/showers, isolated slick spots are possible—but actual road wetness/icing is unknown from the data provided."
     ],
     "timeline": {
-      "conditions_start": "Most meaningful travel impacts (if they occur) look more likely to start Monday 2026-12-14 after ~13:00 as snow becomes more likely.",
-      "peak_impact_time": "Monday 2026-12-14 roughly 13:00–17:00 (school afternoon/dismissal window) if snow develops as forecast.",
-      "conditions_improve": "Unknown from the provided hourly data; light snow chances appear to continue into Monday night, so impacts—if any—could linger after school."
+      "conditions_start": "Mon 2026-12-14 ~13:00 (snow chances increase during the afternoon)",
+      "peak_impact_time": "Mon 2026-12-14 ~13:00–18:00 (afternoon/evening travel and after-school activities most likely to be affected)",
+      "conditions_improve": "Not clearly indicated for the school-day morning; snow chances continue into Mon night in the NWS forecast."
     },
-    "decision_rationale": "Based on the hourly forecast you provided, Monday morning (6–8 AM) is near 28°F with only a slight chance of light snow starting around 7 AM, and the higher snow chances don’t show up until early afternoon. That timing generally argues against a *districtwide full-day closure*, because buses and staff can often get in before conditions worsen.\n\nTo reduce the biggest missing piece (how much snow), I checked the NWS point forecast for Rockford. As of the NWS page update shown on the forecast page (current conditions updated 12 Dec 2026 9:15 AM EST), the forecast for Monday says “Snow likely, mainly after 1pm” with “New snow accumulation of less than one inch possible” during the day. That level/timing is usually more consistent with “school open but watch the afternoon” than a full-day shutdown. Source: NWS point forecast for Rockford, MI (MapClick) (retrieved from https://forecast.weather.gov/MapClick.php?lat=43.12&lon=-85.56). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.12&lon=-85.56))\n\nThe NWS Grand Rapids Area Forecast Discussion (issued 5:43 AM EST Thu Dec 10 2026) does mention model differences for Sunday night/Monday and uncertainty in storm track/rain-snow line, which is why this is not 0%. Source: NWS GRR AFD (https://forecast.weather.gov/product.php?issuedby=GRR&product=AFD). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=CI&glossary=1&highlight=on&issuedby=GRR&product=AFD&site=NWS&version=4))\n\nRoad conditions, plow status, and whether there’s any early-morning black ice on neighborhood/bus-route roads are UNKNOWN this far ahead, and would need a Sunday night/Monday morning check.",
+    "decision_rationale": "For Rockford Public Schools on Monday, December 14, 2026, a districtwide full-day closure looks unlikely based on the timing and expected intensity in the forecasts available as of the issue time. Your hourly forecast shows no precipitation during typical decision/bus hours (roughly 6–8 a.m.), with temps around 28°F and very light wind, which generally supports travel being manageable at the start of the day. The National Weather Service point forecast for Rockford (last updated 9:03 AM EST Sat Dec 12, 2026) indicates snow is mainly expected after 1 PM Monday, with daytime accumulation “less than one inch possible,” and snow likely continuing into Monday night. Source/time/URL: `https://forecast.weather.gov/MapClick.php?lat=43.1273&lon=-85.5575` (NWS Rockford point forecast, last update shown on page: 9:03 AM EST Dec 12, 2026). The NWS Grand Rapids Area Forecast Discussion (issued 6:39 AM EST Sat Dec 12, 2026) highlights a band of snow likely Monday/Monday night but does not show Michigan winter weather advisories/warnings at that issuance. Source/time/URL: `https://marine.weather.gov/product.php?format=CI&issuedby=GRR&product=AFD&site=GYX&version=1` (AFDGRR, 6:39 AM EST Dec 12, 2026).\n\nMain uncertainty: even without falling snow Monday morning, below-freezing temperatures can create slick spots if pavement is still wet from earlier rain/showers. The forecast does not tell us whether neighborhood/side-road pavement will actually be wet or icy at 6–8 a.m., so that hazard is possible but unconfirmed. If the snow band arrives earlier than forecast (closer to daybreak) or totals trend higher, the closure risk would rise.",
     "alternative_scenarios": [
       {
-        "scenario": "Snow arrives earlier than forecast (before daybreak) and is heavier than ‘light’—enough to significantly worsen 6–8 AM travel.",
+        "scenario": "Snow arrives earlier (before/near sunrise) and rates are higher than expected, creating widespread slick roads for buses.",
+        "probability": 0.15,
+        "impact": "Closure probability would increase significantly; at minimum, a delay would become more plausible."
+      },
+      {
+        "scenario": "No early snow, but more widespread refreeze/black ice develops by 6–8 a.m. on untreated side roads.",
         "probability": 0.1,
-        "impact": "Closure probability would rise a lot (especially if roads are snow-covered at bus time)."
+        "impact": "Could push the district toward a delay (or localized issues), but a full-day closure would still be uncertain without additional snow."
       },
       {
-        "scenario": "Mainly dry Monday morning and only occasional light snow in the afternoon with little accumulation.",
-        "probability": 0.65,
-        "impact": "School very likely stays open all day; at most, extra caution for afternoon pickup."
-      },
-      {
-        "scenario": "Patchy black ice develops early Monday from residual moisture + temps near/under freezing (even without falling snow).",
-        "probability": 0.25,
-        "impact": "More likely a delay or extra caution than a full-day closure, but could cause scattered slick spots."
+        "scenario": "Snow holds off until afternoon and stays light (around or under ~1 inch daytime), with roads generally OK for the morning commute.",
+        "probability": 0.75,
+        "impact": "Normal school day likely; after-school cancellations or an early release would be the more likely adjustments if conditions worsen late day."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Plan for a normal opening, but keep an eye on the *afternoon* travel window (dismissal and after-school activities).",
-        "Be ready to message families Sunday night if snow timing shifts earlier (closer to 6–8 AM)."
+        "Re-check the NWS Rockford forecast and any new advisories Sunday evening and very early Monday, focusing on whether snow timing shifts earlier than ~1pm and whether expected totals increase.",
+        "Have a plan for after-school activities and dismissal traffic if snow begins during the afternoon commute window.",
+        "Be ready to communicate that ‘morning may be OK but afternoon could get slick,’ since that pattern can change operational decisions."
       ],
       "for_residents": [
-        "Assume cold pavement Monday morning; allow extra time in case of isolated slick spots (black ice is possible but not confirmed).",
-        "If you drive students, re-check the forecast Monday morning because the biggest concern is whether snow starts earlier than expected."
+        "Assume Monday morning could have isolated slick spots even if it’s not snowing; allow extra time at intersections, hills, and shaded roads.",
+        "Plan for worsening travel later Monday afternoon/evening if snow develops while temperatures are in the 30s and then fall toward evening.",
+        "If you can, check conditions close to departure time (neighborhood streets can differ from main roads)."
       ],
       "for_authorities": [
-        "Continue monitoring forecast updates for timing/accumulation shifts; the decision-relevant window is whether conditions worsen before 6–8 AM rather than after 1 PM."
+        "Monitor for a timing shift of the Monday snow band into the pre-dawn hours; that is the biggest change that would raise closure odds.",
+        "If Sunday night temps drop below freezing while surfaces are damp, consider strategies aimed at bridges/ramps and known slick spots (actual treatment status is unknown from available data)."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2026-12-13 21:00 EST"
+    "next_evaluation_time": "2026-12-13 18:00 EST"
   },
-  "evidenceTimestamp": "2026-12-12T14:21:49.508Z",
-  "timestamp": "2026-12-12T14:22:40.821Z",
+  "evidenceTimestamp": "2026-12-12T18:24:57.945Z",
+  "timestamp": "2026-12-12T18:25:54.525Z",
   "targetDate": "2026-12-14",
   "targetDayName": "Monday",
   "daysAhead": 2,
@@ -59,8 +61,8 @@
     "snowInches": null,
     "overnightLowF": 28,
     "overnightFeelsLikeF": null,
-    "morningHighF": 29,
-    "maxWindMph": 3,
+    "morningHighF": 28,
+    "maxWindMph": 5,
     "minVisibilityMiles": null,
     "iceType": null,
     "alerts": []
@@ -73,7 +75,7 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-12T14:03:28+00:00"
+      "updatedAt": "2026-12-12T18:11:17+00:00"
     },
     "forecast": {
       "forecastday": [
@@ -81,58 +83,14 @@
           "date": "2026-12-12",
           "hour": [
             {
-              "time": "2026-12-12 09:00",
-              "temp_f": 34,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "10 mph",
-              "wind_dir": "SSE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 10
-            },
-            {
-              "time": "2026-12-12 10:00",
-              "temp_f": 38,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "10 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 10
-            },
-            {
-              "time": "2026-12-12 11:00",
-              "temp_f": 42,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "12 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 12
-            },
-            {
-              "time": "2026-12-12 12:00",
-              "temp_f": 46,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "13 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 13
-            },
-            {
               "time": "2026-12-12 13:00",
-              "temp_f": 49,
+              "temp_f": 48,
               "condition": {
                 "text": "Sunny"
               },
               "wind": "13 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 13
             },
             {
@@ -143,7 +101,7 @@
               },
               "wind": "13 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 13
             },
             {
@@ -154,11 +112,22 @@
               },
               "wind": "13 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 13
             },
             {
               "time": "2026-12-12 16:00",
+              "temp_f": 51,
+              "condition": {
+                "text": "Sunny"
+              },
+              "wind": "13 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 13
+            },
+            {
+              "time": "2026-12-12 17:00",
               "temp_f": 52,
               "condition": {
                 "text": "Sunny"
@@ -169,17 +138,6 @@
               "wind_mph": 13
             },
             {
-              "time": "2026-12-12 17:00",
-              "temp_f": 50,
-              "condition": {
-                "text": "Mostly Sunny"
-              },
-              "wind": "13 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 13
-            },
-            {
               "time": "2026-12-12 18:00",
               "temp_f": 50,
               "condition": {
@@ -187,18 +145,18 @@
               },
               "wind": "14 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 2,
+              "precipitation_probability_pct": 1,
               "wind_mph": 14
             },
             {
               "time": "2026-12-12 19:00",
               "temp_f": 50,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Chance Rain Showers"
               },
               "wind": "14 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 25,
               "wind_mph": 14
             },
             {
@@ -218,36 +176,36 @@
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
-              "wind": "16 mph",
+              "wind": "17 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 21,
-              "wind_mph": 16
+              "precipitation_probability_pct": 18,
+              "wind_mph": 17
             },
             {
               "time": "2026-12-12 22:00",
-              "temp_f": 49,
+              "temp_f": 50,
               "condition": {
                 "text": "Chance Rain Showers"
               },
-              "wind": "16 mph",
-              "wind_dir": "SSW",
-              "precipitation_probability_pct": 32,
-              "wind_mph": 16
+              "wind": "18 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 49,
+              "wind_mph": 18
             },
             {
               "time": "2026-12-12 23:00",
-              "temp_f": 48,
+              "temp_f": 49,
               "condition": {
-                "text": "Chance Rain Showers"
+                "text": "Rain Showers"
               },
-              "wind": "17 mph",
-              "wind_dir": "SSW",
-              "precipitation_probability_pct": 50,
-              "wind_mph": 17
+              "wind": "18 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 82,
+              "wind_mph": 18
             }
           ],
           "day": {
-            "mintemp_f": 34,
+            "mintemp_f": 48,
             "maxtemp_f": 52
           }
         },
@@ -256,47 +214,47 @@
           "hour": [
             {
               "time": "2026-12-13 00:00",
-              "temp_f": 47,
+              "temp_f": 48,
               "condition": {
-                "text": "Chance Rain Showers"
+                "text": "Rain Showers Likely"
               },
-              "wind": "16 mph",
+              "wind": "18 mph",
               "wind_dir": "SSW",
-              "precipitation_probability_pct": 29,
-              "wind_mph": 16
+              "precipitation_probability_pct": 74,
+              "wind_mph": 18
             },
             {
               "time": "2026-12-13 01:00",
-              "temp_f": 46,
+              "temp_f": 47,
               "condition": {
                 "text": "Rain Showers Likely"
               },
-              "wind": "15 mph",
-              "wind_dir": "SW",
+              "wind": "17 mph",
+              "wind_dir": "SSW",
               "precipitation_probability_pct": 59,
-              "wind_mph": 15
+              "wind_mph": 17
             },
             {
               "time": "2026-12-13 02:00",
-              "temp_f": 45,
-              "condition": {
-                "text": "Rain Showers Likely"
-              },
-              "wind": "15 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 61,
-              "wind_mph": 15
-            },
-            {
-              "time": "2026-12-13 03:00",
-              "temp_f": 44,
+              "temp_f": 46,
               "condition": {
                 "text": "Chance Rain Showers"
               },
-              "wind": "14 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 27,
-              "wind_mph": 14
+              "wind": "17 mph",
+              "wind_dir": "SW",
+              "precipitation_probability_pct": 31,
+              "wind_mph": 17
+            },
+            {
+              "time": "2026-12-13 03:00",
+              "temp_f": 45,
+              "condition": {
+                "text": "Slight Chance Rain Showers"
+              },
+              "wind": "16 mph",
+              "wind_dir": "W",
+              "precipitation_probability_pct": 22,
+              "wind_mph": 16
             },
             {
               "time": "2026-12-13 04:00",
@@ -304,10 +262,10 @@
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
-              "wind": "13 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 21,
-              "wind_mph": 13
+              "wind": "16 mph",
+              "wind_dir": "W",
+              "precipitation_probability_pct": 17,
+              "wind_mph": 16
             },
             {
               "time": "2026-12-13 05:00",
@@ -315,74 +273,74 @@
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "10 mph",
+              "wind": "14 mph",
               "wind_dir": "W",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 10
+              "precipitation_probability_pct": 7,
+              "wind_mph": 14
             },
             {
               "time": "2026-12-13 06:00",
               "temp_f": 37,
               "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "12 mph",
+              "wind_dir": "W",
+              "precipitation_probability_pct": 2,
+              "wind_mph": 12
+            },
+            {
+              "time": "2026-12-13 07:00",
+              "temp_f": 35,
+              "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "9 mph",
               "wind_dir": "W",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 1,
               "wind_mph": 9
             },
             {
-              "time": "2026-12-13 07:00",
-              "temp_f": 36,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "7 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
-            },
-            {
               "time": "2026-12-13 08:00",
-              "temp_f": 35,
+              "temp_f": 34,
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "7 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
+              "wind": "8 mph",
+              "wind_dir": "W",
+              "precipitation_probability_pct": 1,
+              "wind_mph": 8
             },
             {
               "time": "2026-12-13 09:00",
-              "temp_f": 35,
+              "temp_f": 34,
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "7 mph",
-              "wind_dir": "W",
+              "wind": "8 mph",
+              "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 7
+              "wind_mph": 8
             },
             {
               "time": "2026-12-13 10:00",
               "temp_f": 36,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Mostly Sunny"
               },
-              "wind": "8 mph",
-              "wind_dir": "W",
+              "wind": "9 mph",
+              "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 8
+              "wind_mph": 9
             },
             {
               "time": "2026-12-13 11:00",
               "temp_f": 39,
               "condition": {
-                "text": "Partly Sunny"
+                "text": "Mostly Sunny"
               },
               "wind": "10 mph",
-              "wind_dir": "W",
+              "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
               "wind_mph": 10
             },
@@ -390,7 +348,7 @@
               "time": "2026-12-13 12:00",
               "temp_f": 40,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Sunny"
               },
               "wind": "12 mph",
               "wind_dir": "WSW",
@@ -403,69 +361,69 @@
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "12 mph",
+              "wind": "13 mph",
               "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 12
+              "wind_mph": 13
             },
             {
               "time": "2026-12-13 14:00",
-              "temp_f": 41,
+              "temp_f": 42,
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "12 mph",
+              "wind": "13 mph",
               "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 12
+              "wind_mph": 13
             },
             {
               "time": "2026-12-13 15:00",
               "temp_f": 41,
               "condition": {
-                "text": "Partly Sunny"
+                "text": "Mostly Sunny"
               },
-              "wind": "12 mph",
+              "wind": "13 mph",
               "wind_dir": "WSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 12
+              "wind_mph": 13
             },
             {
               "time": "2026-12-13 16:00",
               "temp_f": 40,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Sunny"
               },
-              "wind": "10 mph",
+              "wind": "12 mph",
               "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 10
+              "precipitation_probability_pct": 1,
+              "wind_mph": 12
             },
             {
               "time": "2026-12-13 17:00",
-              "temp_f": 39,
+              "temp_f": 40,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "9 mph",
+              "wind_dir": "SW",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 9
+            },
+            {
+              "time": "2026-12-13 18:00",
+              "temp_f": 37,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "SW",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 8
             },
             {
-              "time": "2026-12-13 18:00",
-              "temp_f": 36,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "7 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
-            },
-            {
               "time": "2026-12-13 19:00",
-              "temp_f": 36,
+              "temp_f": 35,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -476,7 +434,18 @@
             },
             {
               "time": "2026-12-13 20:00",
-              "temp_f": 35,
+              "temp_f": 34,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "6 mph",
+              "wind_dir": "SSW",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 6
+            },
+            {
+              "time": "2026-12-13 21:00",
+              "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -486,26 +455,15 @@
               "wind_mph": 5
             },
             {
-              "time": "2026-12-13 21:00",
-              "temp_f": 34,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "SSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
               "time": "2026-12-13 22:00",
               "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "3 mph",
+              "wind": "5 mph",
               "wind_dir": "SSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 3
+              "wind_mph": 5
             },
             {
               "time": "2026-12-13 23:00",
@@ -513,15 +471,15 @@
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "2 mph",
-              "wind_dir": "SW",
+              "wind": "3 mph",
+              "wind_dir": "SSW",
               "precipitation_probability_pct": 0,
-              "wind_mph": 2
+              "wind_mph": 3
             }
           ],
           "day": {
             "mintemp_f": 32,
-            "maxtemp_f": 47
+            "maxtemp_f": 48
           }
         },
         {
@@ -529,7 +487,7 @@
           "hour": [
             {
               "time": "2026-12-14 00:00",
-              "temp_f": 31,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -540,24 +498,24 @@
             },
             {
               "time": "2026-12-14 01:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "2 mph",
+              "wind_dir": "SW",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 2
+            },
+            {
+              "time": "2026-12-14 02:00",
               "temp_f": 30,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "1 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 1
-            },
-            {
-              "time": "2026-12-14 02:00",
-              "temp_f": 29,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "1 mph",
-              "wind_dir": "W",
-              "precipitation_probability_pct": 1,
+              "wind_dir": "WSW",
+              "precipitation_probability_pct": 0,
               "wind_mph": 1
             },
             {
@@ -567,19 +525,19 @@
                 "text": "Mostly Cloudy"
               },
               "wind": "1 mph",
-              "wind_dir": "NW",
-              "precipitation_probability_pct": 1,
+              "wind_dir": "WSW",
+              "precipitation_probability_pct": 0,
               "wind_mph": 1
             },
             {
               "time": "2026-12-14 04:00",
-              "temp_f": 28,
+              "temp_f": 29,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "1 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "wind_dir": "NNW",
+              "precipitation_probability_pct": 0,
               "wind_mph": 1
             },
             {
@@ -590,211 +548,211 @@
               },
               "wind": "1 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 1
             },
             {
               "time": "2026-12-14 06:00",
               "temp_f": 28,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Sunny"
               },
-              "wind": "2 mph",
+              "wind": "1 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 2
+              "precipitation_probability_pct": 3,
+              "wind_mph": 1
             },
             {
               "time": "2026-12-14 07:00",
               "temp_f": 28,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Partly Sunny"
               },
-              "wind": "2 mph",
+              "wind": "1 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 23,
-              "wind_mph": 2
+              "precipitation_probability_pct": 6,
+              "wind_mph": 1
             },
             {
               "time": "2026-12-14 08:00",
-              "temp_f": 29,
+              "temp_f": 27,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Mostly Sunny"
               },
               "wind": "2 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 23,
+              "wind_dir": "NE",
+              "precipitation_probability_pct": 6,
               "wind_mph": 2
             },
             {
               "time": "2026-12-14 09:00",
-              "temp_f": 30,
+              "temp_f": 29,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Partly Sunny"
               },
               "wind": "3 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 23,
+              "precipitation_probability_pct": 6,
               "wind_mph": 3
             },
             {
               "time": "2026-12-14 10:00",
               "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 23,
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
               "wind_mph": 3
             },
             {
               "time": "2026-12-14 11:00",
-              "temp_f": 32,
+              "temp_f": 33,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 23,
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
               "wind_mph": 5
             },
             {
               "time": "2026-12-14 12:00",
               "temp_f": 34,
               "condition": {
-                "text": "Slight Chance Light Snow"
+                "text": "Mostly Cloudy"
               },
-              "wind": "6 mph",
+              "wind": "5 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 23,
-              "wind_mph": 6
+              "precipitation_probability_pct": 6,
+              "wind_mph": 5
             },
             {
               "time": "2026-12-14 13:00",
               "temp_f": 35,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
-              "wind": "7 mph",
+              "wind": "6 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 7
+              "precipitation_probability_pct": 31,
+              "wind_mph": 6
             },
             {
               "time": "2026-12-14 14:00",
-              "temp_f": 35,
+              "temp_f": 36,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
-              "wind": "7 mph",
+              "wind": "6 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 7
+              "precipitation_probability_pct": 31,
+              "wind_mph": 6
             },
             {
               "time": "2026-12-14 15:00",
-              "temp_f": 35,
+              "temp_f": 36,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
-              "wind": "7 mph",
+              "wind": "6 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 7
+              "precipitation_probability_pct": 31,
+              "wind_mph": 6
             },
             {
               "time": "2026-12-14 16:00",
               "temp_f": 35,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
-              "wind": "7 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 7
+              "wind": "6 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 31,
+              "wind_mph": 6
             },
             {
               "time": "2026-12-14 17:00",
-              "temp_f": 34,
+              "temp_f": 35,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
-              "wind": "7 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 71,
-              "wind_mph": 7
+              "wind": "6 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 31,
+              "wind_mph": 6
             },
             {
               "time": "2026-12-14 18:00",
-              "temp_f": 33,
+              "temp_f": 34,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "6 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 71,
+              "precipitation_probability_pct": 31,
               "wind_mph": 6
             },
             {
               "time": "2026-12-14 19:00",
-              "temp_f": 32,
+              "temp_f": 33,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "6 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 67,
+              "precipitation_probability_pct": 43,
               "wind_mph": 6
             },
             {
               "time": "2026-12-14 20:00",
-              "temp_f": 31,
+              "temp_f": 32,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "6 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 67,
+              "precipitation_probability_pct": 43,
               "wind_mph": 6
             },
             {
               "time": "2026-12-14 21:00",
-              "temp_f": 31,
+              "temp_f": 32,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "5 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 67,
+              "precipitation_probability_pct": 43,
               "wind_mph": 5
             },
             {
               "time": "2026-12-14 22:00",
-              "temp_f": 30,
+              "temp_f": 31,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "5 mph",
               "wind_dir": "NNW",
-              "precipitation_probability_pct": 67,
+              "precipitation_probability_pct": 43,
               "wind_mph": 5
             },
             {
               "time": "2026-12-14 23:00",
-              "temp_f": 29,
+              "temp_f": 30,
               "condition": {
-                "text": "Light Snow Likely"
+                "text": "Chance Snow Showers"
               },
               "wind": "5 mph",
               "wind_dir": "NNW",
-              "precipitation_probability_pct": 67,
+              "precipitation_probability_pct": 43,
               "wind_mph": 5
             }
           ],
           "day": {
-            "mintemp_f": 28,
-            "maxtemp_f": 35
+            "mintemp_f": 27,
+            "maxtemp_f": 36
           }
         }
       ]
