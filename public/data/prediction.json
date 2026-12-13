@@ -1,56 +1,59 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 3,
-    "confidence_level": "moderate",
+    "snow_day_probability": 2,
+    "confidence_level": "high",
     "primary_factors": [
-      "No meaningful snow/ice is forecast during the main bus-ride window (about 6–8 AM Monday): temps near 29–30°F with no snow indicated yet in the NWS hourly table.",
-      "Main snow signal is later Monday (especially Monday evening/night), which is more likely to affect after-school/evening travel than the start of the school day.",
-      "No freezing rain is indicated in the available hourly guidance; winds are light, so blowing/drifting snow and whiteout-type visibility problems are not the leading concern for Monday morning.",
-      "Possible “black ice” from refreeze is not clearly supported by this forecast package (precip overnight into Monday morning is not forecast), and actual road wetness/treatment status is unknown."
+      "Snow is not expected during the main bus/commute window (about 6–8 a.m.) in the provided hourly forecast (very low precip chances early Monday).",
+      "NWS point forecast for Rockford shows snow more likely *after* school starts (\"chance of snow, mainly after 1pm\"), with the higher chances Monday evening/night.",
+      "Winter Weather Advisory is for a relatively low total (generally 1–3 inches for Kent County), which by itself is usually not enough for a full-day closure in Michigan—timing matters more than the headline.",
+      "Temperatures near 30°F Monday morning are cold enough for slick spots *if* snow/icing occurs, but the forecast signal for precipitation that early is weak.",
+      "Actual road and sidewalk conditions Monday morning are unknown (we do not have live road condition reports in the provided data)."
     ],
     "timeline": {
-      "conditions_start": "Mon 2026-12-14 ~1:00 PM EST (snow chances begin; not expected for the morning commute). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?lat=43.1200273&lon=-85.5600316))",
-      "peak_impact_time": "Mon 2026-12-14 evening into early overnight (roughly 7 PM–2 AM) if the accumulating snow event develops as discussed by NWS. ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=ci&glossary=0&issuedby=GRR&product=AFD&site=NWS&version=1))",
-      "conditions_improve": "Early Tue 2026-12-15 (timing uncertain; worst forcing expected to be past by then). ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=ci&glossary=0&issuedby=GRR&product=AFD&site=NWS&version=1))"
+      "conditions_start": "Most likely: Mon 2026-12-14 after ~1:00 PM (snow chances increase).",
+      "peak_impact_time": "Most likely: Mon evening through late night (roughly 7:00 PM–1:00 AM), when snow is more likely and temps are near/freezing.",
+      "conditions_improve": "Gradual improvement expected after the main band ends; lingering slick spots could persist into early Tue morning if snow accumulates overnight."
     },
-    "decision_rationale": "Estimate for Rockford Public Schools (Michigan) on Monday, December 14, 2026: **3%** chance of a districtwide, full-day closure.\n\nWhat the forecast supports at decision time (issue time ~1:25 PM EST Sun 12/13/2026):\n- **Monday morning (roughly 6–9 AM):** Temperatures are forecast around the upper 20s to near 30°F with light winds, and the NWS digital hourly table does **not** show snow during the core morning commute hours (snow is only introduced as a slight chance later in the morning/day). ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=digital&lat=43.1262&lon=-85.5566))  \n- **Timing of the more impactful snow:** NWS Grand Rapids’ Area Forecast Discussion (issued **12:52 PM EST Sun 12/13/2026**) describes the main accumulating snow as **late Monday through early Tuesday**, with the **main period of forcing later Monday evening and early overnight** (and only some rain/snow possible Monday afternoon). That timing usually points away from a full-day Monday cancellation because the start of school is not during the peak hazard window. Source: NWS GRR AFD, https://forecast.weather.gov/product.php?format=ci&glossary=0&issuedby=GRR&product=AFD&site=NWS&version=1 . ([forecast.weather.gov](https://forecast.weather.gov/product.php?format=ci&glossary=0&issuedby=GRR&product=AFD&site=NWS&version=1))\n- **Ice / freezing rain:** No freezing-rain signal appears in the NWS hourly table snippet reviewed. ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=digital&lat=43.1262&lon=-85.5566))\n\nWhat’s unknown (and could still change things):\n- **Actual road conditions on neighborhood roads** early Monday (wet vs. dry pavement, any thin ice spots) are unknown from this forecast alone.\n- **Snow timing could shift earlier** by several hours in updated forecasts; if accumulating snow begins before or during the 6–8 AM bus window, the closure risk would rise.\n\nBottom line: Based on the current timing (snow mainly later Monday) and lack of a clear morning ice/snow hazard in the provided hourly forecast, a full-day closure on Monday looks unlikely, though an after-school activities change or an early dismissal would be more plausible than a full closure.",
+    "decision_rationale": "For Rockford Public Schools on Monday, December 14, 2026, a districtwide *full-day* closure looks unlikely because the best-supported forecast timing puts most snow *after* the morning decision and morning bus rides.\n\nExternal forecast evidence (available before the issue time of 6:20 PM EST Sun 12/13/2026):\n- NWS Rockford point forecast (last updated **5:03 PM EST Dec 13, 2026**) calls for **“a 40 percent chance of snow, mainly after 1pm”** Monday, and **snow likely Monday night** (with “less than one inch possible” mentioned for Monday night in that forecast text). URL: `https://forecast.weather.gov/MapClick.php?FcstType=text&bw=1&dd=1&lat=43.1262&lon=-85.5566`. ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?FcstType=text&bw=1&dd=1&lat=43.1262&lon=-85.5566))\n- NWS Grand Rapids Area Forecast Discussion (issued **2:44 PM EST Dec 13, 2026**) indicates the higher snowfall rates hold off until **Monday night**, and even notes some areas potentially remaining dry until **after 00Z Tuesday** (7 PM EST Monday). URL: `https://marine.weather.gov/product.php?format=CI&issuedby=GRR&product=AFD&site=TAE&version=1`. ([marine.weather.gov](https://marine.weather.gov/product.php?format=CI&issuedby=GRR&product=AFD&site=TAE&version=1))\n- NWS Winter Weather Advisory text (issued **1:29 PM EST Dec 13, 2026**) includes Kent County and highlights **1–3 inches** and slippery travel impacts for commutes. URL: `https://www.weather.gov/wwamap/wwatxtget.php?cwa=usa&wwa=Winter+Weather+Advisory`. ([weather.gov](https://www.weather.gov/wwamap/wwatxtget.php?cwa=usa&wwa=Winter+Weather+Advisory))\n\nHow that maps to the school-day question: with little/no snow expected early Monday morning (per the hourly forecast you provided and the NWS “after 1pm” wording), the strongest closure trigger (hazardous bus travel at 6–8 a.m.) is not strongly supported right now. The bigger concern is **after-school and evening travel**, which can cause activity cancellations or an early dismissal in some situations, but that is different from a *full-day* closure.\n\nKey unknowns: we do not have confirmed Monday-morning road conditions, and a faster-than-forecast shift to earlier snow would raise the risk.",
     "alternative_scenarios": [
       {
-        "scenario": "Snow arrives much earlier than forecast (before daybreak Monday) with quick accumulation on untreated roads.",
-        "probability": 0.12,
-        "impact": "Full-day closure risk would rise substantially (bus travel becomes hazardous 6–8 AM)."
+        "scenario": "Snow holds off until afternoon/evening; Monday morning commute is mostly OK; only minor slick spots develop later.",
+        "probability": 0.7,
+        "impact": "School likely open all day; increasing travel issues mainly after school and in the evening."
       },
       {
-        "scenario": "Snow holds off until Monday evening as currently signaled.",
-        "probability": 0.63,
-        "impact": "Normal school day is likely; impacts mainly for evening travel/activities."
+        "scenario": "Snow arrives earlier than forecast (late pre-dawn through early morning) and creates widespread slick roads during bus time.",
+        "probability": 0.1,
+        "impact": "This is the main way a closure (or at least a significant delay) becomes more plausible."
       },
       {
-        "scenario": "Light snow starts early-to-mid afternoon with minor accumulations near dismissal time.",
-        "probability": 0.25,
-        "impact": "More likely to cause afternoon transportation delays or an early dismissal than a full-day closure."
+        "scenario": "Snow occurs but remains light/spotty through the day; totals stay on the low end and roads are manageable with normal winter driving.",
+        "probability": 0.2,
+        "impact": "School open; localized slick spots possible, especially on bridges/untreated surfaces."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Plan for a normal start Monday, but be ready to message families early if updated forecasts pull accumulating snow into the pre-dawn hours.",
-        "Consider contingency planning for after-school activities and late bus routes if snow increases late afternoon/evening."
+        "Plan for a normal start, but be ready to message families about changing conditions later in the day if snow ramps up earlier than expected.",
+        "Recheck the latest early-morning NWS update and any local road reports before the morning bus window.",
+        "If afternoon snow increases, consider decisions for after-school activities and evening events separately from the school day."
       ],
       "for_residents": [
-        "For Monday morning: still use caution for isolated slick spots (bridges/shaded areas), because temps are near freezing even without forecast snow.",
-        "For Monday evening: plan extra time and check updated forecast before evening travel if the accumulating snow event materializes."
+        "For Monday morning: still watch for isolated slick spots (especially bridges/overpasses), but the forecast trend supports better conditions early than late.",
+        "For Monday afternoon/evening: plan extra time for driving and expect roads to worsen if snow becomes steadier after school.",
+        "Make sure students have warm outer layers in case waits at stops are longer than usual."
       ],
       "for_authorities": [
-        "Monitor updated NWS timing Sunday night into early Monday; the key operational question is whether accumulating snow shifts into the 4–9 AM window.",
-        "If snow remains mainly late-day/evening, focus readiness for the PM commute and after-school traffic patterns."
+        "Focus monitoring on timing: if radar/nowcasting trends pull steadier snow into the pre-dawn hours, the risk to buses rises quickly.",
+        "If snow mainly holds until evening/night, prioritize messaging around the afternoon dismissal and evening commute rather than morning closure decisions."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2026-12-14 04:30 EST"
+    "next_evaluation_time": "2026-12-14 05:00 EST"
   },
-  "evidenceTimestamp": "2026-12-13T18:25:20.016Z",
-  "timestamp": "2026-12-13T18:26:30.398Z",
+  "evidenceTimestamp": "2026-12-13T23:20:38.887Z",
+  "timestamp": "2026-12-13T23:22:01.395Z",
   "targetDate": "2026-12-14",
   "targetDayName": "Monday",
   "daysAhead": 1,
@@ -60,10 +63,12 @@
     "overnightLowF": 30,
     "overnightFeelsLikeF": null,
     "morningHighF": 30,
-    "maxWindMph": 5,
+    "maxWindMph": 6,
     "minVisibilityMiles": null,
     "iceType": null,
-    "alerts": []
+    "alerts": [
+      "Winter Weather Advisory issued December 13 at 1:29PM EST until December 15 at 7:00AM EST by NWS Grand Rapids MI"
+    ]
   },
   "raw_weather_data": {
     "location": {
@@ -73,7 +78,7 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-13T18:11:26+00:00"
+      "updatedAt": "2026-12-13T23:16:05+00:00"
     },
     "forecast": {
       "forecastday": [
@@ -81,70 +86,15 @@
           "date": "2026-12-13",
           "hour": [
             {
-              "time": "2026-12-13 13:00",
-              "temp_f": 42,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "13 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 13
-            },
-            {
-              "time": "2026-12-13 14:00",
-              "temp_f": 42,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "13 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 13
-            },
-            {
-              "time": "2026-12-13 15:00",
-              "temp_f": 42,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "12 mph",
-              "wind_dir": "WSW",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 12
-            },
-            {
-              "time": "2026-12-13 16:00",
-              "temp_f": 41,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "10 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 10
-            },
-            {
-              "time": "2026-12-13 17:00",
+              "time": "2026-12-13 18:00",
               "temp_f": 38,
               "condition": {
-                "text": "Cloudy"
-              },
-              "wind": "9 mph",
-              "wind_dir": "SW",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 9
-            },
-            {
-              "time": "2026-12-13 18:00",
-              "temp_f": 36,
-              "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "8 mph",
+              "wind": "7 mph",
               "wind_dir": "SSW",
               "precipitation_probability_pct": 1,
-              "wind_mph": 8
+              "wind_mph": 7
             },
             {
               "time": "2026-12-13 19:00",
@@ -170,31 +120,31 @@
             },
             {
               "time": "2026-12-13 21:00",
-              "temp_f": 36,
+              "temp_f": 35,
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "5 mph",
-              "wind_dir": "SSW",
+              "wind": "6 mph",
+              "wind_dir": "S",
               "precipitation_probability_pct": 1,
-              "wind_mph": 5
+              "wind_mph": 6
             },
             {
               "time": "2026-12-13 22:00",
               "temp_f": 35,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Cloudy"
               },
-              "wind": "5 mph",
+              "wind": "6 mph",
               "wind_dir": "SSW",
               "precipitation_probability_pct": 1,
-              "wind_mph": 5
+              "wind_mph": 6
             },
             {
               "time": "2026-12-13 23:00",
               "temp_f": 35,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "SSW",
@@ -204,7 +154,7 @@
           ],
           "day": {
             "mintemp_f": 35,
-            "maxtemp_f": 42
+            "maxtemp_f": 38
           }
         },
         {
@@ -214,12 +164,12 @@
               "time": "2026-12-14 00:00",
               "temp_f": 34,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Cloudy"
               },
-              "wind": "3 mph",
+              "wind": "5 mph",
               "wind_dir": "SSW",
               "precipitation_probability_pct": 1,
-              "wind_mph": 3
+              "wind_mph": 5
             },
             {
               "time": "2026-12-14 01:00",
@@ -227,10 +177,10 @@
               "condition": {
                 "text": "Mostly Cloudy"
               },
-              "wind": "3 mph",
+              "wind": "5 mph",
               "wind_dir": "SW",
               "precipitation_probability_pct": 1,
-              "wind_mph": 3
+              "wind_mph": 5
             },
             {
               "time": "2026-12-14 02:00",
@@ -483,7 +433,17 @@
       ]
     },
     "alerts": {
-      "alert": []
+      "alert": [
+        {
+          "event": "Winter Weather Advisory",
+          "headline": "Winter Weather Advisory issued December 13 at 1:29PM EST until December 15 at 7:00AM EST by NWS Grand Rapids MI",
+          "severity": "Moderate",
+          "areas": "Montcalm; Gratiot; Kent; Ionia; Allegan; Van Buren",
+          "effective": "2026-12-13T13:29:00-05:00",
+          "expires": "2026-12-13T21:30:00-05:00",
+          "desc": "* WHAT...Snow expected. Total snow accumulations between 1 and 3\ninches.\n\n* WHERE...Portions of central, south central, and southwest Michigan.\n\n* WHEN...From 7 AM Monday to 7 AM EST Tuesday.\n\n* IMPACTS...Plan on slippery road conditions. The hazardous\nconditions will impact the Monday morning and evening commutes.\n\n* ADDITIONAL DETAILS...Snowfall will total 1 to 3 inches with the\nmain impact being slippery travel. The time frame of most concern\nfor travel will be Monday evening and Monday night as temperatures\nsettle into the upper 20s. With this being the first snowfall of\nthe season you are urged to allow extra travel time as you will\nneed to slow down."
+        }
+      ]
     }
   }
 }
