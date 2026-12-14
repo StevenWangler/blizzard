@@ -9,11 +9,31 @@ export function useCompetitionStandings(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
     let active = true
+    let fetching = false
+    async function refresh() {
+      if (fetching || document.hidden) return
+      fetching = true
+      try {
+        const rows = await fetchOutcomeLedger({ bustCache: true })
+        if (active) {
+          setOutcomes(rows)
+          setStatus('ready')
+        }
+      } catch {
+        if (active) setStatus('error')
+      } finally {
+        fetching = false
+      }
+    }
     setStatus('loading')
-    fetchOutcomeLedger({ bustCache: true }).then(rows => {
-      if (active) { setOutcomes(rows); setStatus('ready') }
-    }).catch(() => { if (active) setStatus('error') })
-    return () => { active = false }
+    void refresh()
+    const timer = window.setInterval(refresh, 60_000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+    }
   }, [enabled, attempt])
   const standings = useMemo(() => competitionStandings(outcomes), [outcomes])
   return { ...standings, outcomes, status, retry: () => setAttempt(value => value + 1) }

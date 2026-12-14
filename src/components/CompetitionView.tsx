@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { CompetitionScoreboard } from '@/components/CompetitionScoreboard'
 import type { CompetitionStandings } from '@/hooks/useCompetitionStandings'
+import { matchupResult } from '@/lib/competitionStandings'
 import { schoolDateLabel } from '@/lib/forecastPresentation'
 import { type SnowDayOutcome, readOutcomeProbability } from '@/services/outcomes'
 
@@ -97,7 +98,6 @@ const calculateCompetitorStats = (
 
 export function CompetitionView({ standings }: { standings: CompetitionStandings }) {
   const { outcomes, paired: competitionOutcomes, headToHead, wins: winCounts, status } = standings
-  const latest = competitionOutcomes[competitionOutcomes.length - 1]
   const latestScored = headToHead[headToHead.length - 1]
   // Stats are calculated only from head-to-head matchups (advisory days)
   const blizzardStats = useMemo(() => 
@@ -141,27 +141,19 @@ export function CompetitionView({ standings }: { standings: CompetitionStandings
     })
   }, [headToHead])
 
-  const pending = latest && typeof latest.actualSnowDay !== 'boolean' ? latest : undefined
-
   return (
     <div className="student-page competition-page space-y-6 sm:space-y-8 relative z-10">
       <StudentPageHeading title="Forecast face-off" description="Blizzard takes on the Rockford High School statistics class. The closer snow-day probability wins each day." />
       <CompetitionScoreboard standings={standings} />
       {status === 'error' && <button className="faceoff-retry" type="button" onClick={standings.retry}>Retry standings</button>}
-      {status === 'ready' && latestScored && <section className="faceoff-result">
+      {status === 'ready' && latestScored && latestScored.date !== standings.current?.date && <section className="faceoff-result">
         <header>
           <div><span className="faceoff-result-label">Last scored matchup</span>
-            <h3>{latestScored.blizzardError === latestScored.rhsError ? 'Tie' : latestScored.blizzardError < latestScored.rhsError ? 'Blizzard wins' : 'RHS wins'}
-              {' · '}{latestScored.actual ? 'Snow day' : 'School open'}</h3></div>
+            <h3>{matchupResult(latestScored)}</h3></div>
           <time dateTime={latestScored.date}>{schoolDateLabel(latestScored.date, true)}</time>
         </header>
         <dl><div><dt>Blizzard AI</dt><dd>{latestScored.blizzardPrediction}%</dd></div>
           <div><dt>RHS Stats</dt><dd>{latestScored.rhsPrediction}%</dd></div></dl>
-      </section>}
-      {status === 'ready' && pending && <section className="faceoff-result">
-        <header><h3>School outcome pending</h3><time dateTime={pending.date}>{schoolDateLabel(pending.date, true)}</time></header>
-        <dl><div><dt>Blizzard AI</dt><dd>{pending.modelProbability}%</dd></div>
-          <div><dt>RHS Stats</dt><dd>{pending.rhsPrediction}%</dd></div></dl>
       </section>}
       {status === 'ready' && headToHead.length > 0 && <>
       <details className="page-disclosure faceoff-analysis">
