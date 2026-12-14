@@ -1,6 +1,12 @@
 import { readOutcomeProbability, type SnowDayOutcome } from '@/services/outcomes'
+import { forecastFreshness } from '@/lib/forecastPresentation'
 
-export function competitionStandings(outcomes: SnowDayOutcome[]) {
+export function matchupResult(match: { blizzardError: number; rhsError: number; actual: boolean }) {
+  const winner = match.blizzardError === match.rhsError ? 'Tie' : match.blizzardError < match.rhsError ? 'Blizzard wins' : 'RHS wins'
+  return winner + (match.actual ? ' · Snow day' : ' · School open')
+}
+
+export function competitionStandings(outcomes: SnowDayOutcome[], now = new Date()) {
   const paired = outcomes.flatMap(row => {
     if (row.noSchoolScheduled) return []
     const calls = row.competitionSubmission ?? row
@@ -22,5 +28,16 @@ export function competitionStandings(outcomes: SnowDayOutcome[]) {
     else if (match.rhsError < match.blizzardError) wins.rhs++
     else wins.ties++
   }
-  return { paired, headToHead, wins }
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Detroit' }).format(now)
+  // A submitted matchup stays in front through its school day, even after the next forecast arrives.
+  const latestPair = paired[paired.length - 1]
+  const submitted = latestPair?.date >= today ? latestPair : undefined
+  const awaiting = submitted ? undefined : outcomes.filter(row =>
+    row.date > today && !row.noSchoolScheduled && row.actualSnowDay === null &&
+    !row.competitionSubmission && row.rhsPrediction == null &&
+    readOutcomeProbability(row.modelProbability) !== null &&
+    forecastFreshness(row.predictionTimestamp ?? undefined, row.date, now) === 'current'
+  ).sort((a, b) => b.date.localeCompare(a.date))[0]
+  const current = submitted ?? awaiting
+  return { paired, headToHead, wins, current }
 }

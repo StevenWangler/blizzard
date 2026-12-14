@@ -1,4 +1,5 @@
-import { forecastMetadata } from '@/lib/forecastPresentation'
+import { accuracyReport, schoolYearStart } from '@/lib/seasonAccuracy'
+import { forecastMetadata, schoolDateLabel } from '@/lib/forecastPresentation'
 import { useEffect, useMemo, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -6,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts'
 import { Target, Clock, CaretDown, Calendar } from '@phosphor-icons/react'
-import { buildOutcomeStats, fetchOutcomeLedger, SnowDayOutcome, readOutcomeProbability } from '@/services/outcomes'
+import { fetchOutcomeLedger, SnowDayOutcome, readOutcomeProbability } from '@/services/outcomes'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { fetchData } from '@/lib/dataPath'
 import { StudentPageHeading } from '@/components/StudentPageHeading'
@@ -18,7 +19,9 @@ interface PredictionMeta {
 }
 
 export function AccuracyView() {
-  const [outcomes, setOutcomes] = useState<SnowDayOutcome[]>([])
+  const [ledger, setLedger] = useState<SnowDayOutcome[] | null>(null)
+  const [allTime, setAllTime] = useState(false)
+  const year = schoolYearStart()
   const [error, setError] = useState<string | null>(null)
   const [predictionMeta, setPredictionMeta] = useState<PredictionMeta | null>(null)
   const [trendChartOpen, setTrendChartOpen] = useState(false)
@@ -30,10 +33,9 @@ export function AccuracyView() {
       setError(null)
       try {
         const ledger = await fetchOutcomeLedger({ bustCache: true })
-        setOutcomes(ledger)
+        setLedger(ledger)
       } catch (err) {
         console.warn('Could not load outcome ledger:', err)
-        setOutcomes([])
         setError('Unable to refresh outcome ledger right now.')
       }
     }
@@ -74,28 +76,10 @@ export function AccuracyView() {
     fetchSummary()
   }, [])
 
-  const pendingRecords = useMemo(() => {
-    if (!predictionMeta) return []
-    const alreadyLogged = outcomes.some(entry => entry.date === predictionMeta.date)
-    if (alreadyLogged) return []
-    return [predictionMeta]
-  }, [predictionMeta, outcomes])
-
-  const stats = useMemo(() => {
-    const baseStats = buildOutcomeStats(outcomes)
-    const demoDataCount = outcomes.filter(entry => entry.source === 'seed').length
-    const realDataCount = baseStats.totalRecords - demoDataCount
-    return {
-      modelBrier: baseStats.avgBrierScore,
-      modelAccuracy: baseStats.directionalAccuracy,
-      totalPredictions: baseStats.totalRecords + pendingRecords.length,
-      completedPredictions: baseStats.totalRecords,
-      pendingPredictions: pendingRecords.length,
-      snowDays: baseStats.snowDays,
-      realDataCount,
-      demoDataCount
-    }
-  }, [outcomes, pendingRecords])
+  const { outcomes, pendingRecords, stats, falseAlarms, closuresCaught } = useMemo(
+    () => accuracyReport(ledger ?? [], predictionMeta, allTime ? null : year),
+    [ledger, predictionMeta, allTime, year]
+  )
 
   const calibrationData = useMemo(() => {
     if (!outcomes || outcomes.length === 0) return []
@@ -172,6 +156,72 @@ export function AccuracyView() {
         </Card>
       )}
 
+      {ledger === null && !error && <p role="status">Loading forecast results…</p>}
+      {ledger !== null && <>
+      <div>
+        <label htmlFor="accuracy-period" className="mr-2 font-semibold">Forecast record</label>
+        <select id="accuracy-period" className="rounded border bg-background px-3 py-2" value={allTime ? 'all' : 'season'}
+          onChange={event => setAllTime(event.target.value === 'all')}>
+          <option value="season">This season ({year}–{String(year + 1).slice(-2)})</option>
+          <option value="all">All seasons</option>
+        </select>
+      </div>
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card className="rounded-2xl border border-primary/10 bg-background/80 backdrop-blur shadow-lg shadow-primary/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Target size={20} className="text-primary" />
+              {allTime ? 'All-season performance' : 'This season’s performance'}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="text-sm text-muted-foreground">Brier Score</span>
+                <span className="font-bold">{stats.avgBrierScore?.toFixed(3) ?? '—'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-sm text-muted-foreground">Directional Accuracy</span>
+                <span className="font-bold">{stats.avgBrierScore !== null ? `${stats.directionalAccuracy}%` : '—'}</span>
+              </div>
+            </div>
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between"><dt>Open days called correctly</dt><dd>{stats.openDays - falseAlarms} of {stats.openDays}</dd></div>
+              <div className="flex justify-between"><dt>False alarms</dt><dd>{falseAlarms}</dd></div>
+              <div className="flex justify-between"><dt>Closures caught</dt><dd>{stats.snowDays ? `${closuresCaught} of ${stats.snowDays}` : stats.totalRecords ? 'No snow days yet' : 'Awaiting results'}</dd></div>
+            </dl>
+            <p className="text-xs text-muted-foreground">A forecast of 50% or higher counts as a snow-day call. A lower Brier score is better.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-2xl border border-primary/10 bg-background/80 backdrop-blur shadow-lg shadow-primary/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Clock size={20} className="text-primary" />
+              Prediction Volume
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Total</span>
+              <span className="font-semibold">{stats.totalRecords + pendingRecords.length}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Scored</span>
+              <span className="font-semibold">{stats.totalRecords}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Pending</span>
+              <span className="font-semibold">{pendingRecords.length}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Snow Days Logged</span>
+              <span className="font-semibold">{stats.snowDays}</span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {pendingRecords.length > 0 && (
         <details className="page-disclosure">
           <summary>Awaiting results ({pendingRecords.length})</summary>
@@ -191,7 +241,7 @@ export function AccuracyView() {
                   {pendingRecords.map(record => (
                     <div key={record.date} className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between p-3 rounded-lg border border-border/60 bg-card/80">
                       <div className="text-sm space-y-1">
-                        <div className="font-medium">{new Date(record.date).toLocaleDateString()}</div>
+                        <div className="font-medium">{schoolDateLabel(record.date, true)}</div>
                         <div className="text-muted-foreground">Model: {record.modelPrediction}%</div>
                       </div>
                       <p className="text-xs text-muted-foreground">
@@ -207,59 +257,6 @@ export function AccuracyView() {
           </div>
         </details>
       )}
-
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card className="rounded-2xl border border-primary/10 bg-background/80 backdrop-blur shadow-lg shadow-primary/5">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Target size={20} className="text-primary" />
-              Model Performance
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Brier Score</span>
-                <span className="font-bold">{stats.modelBrier?.toFixed(3) ?? '—'}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Directional Accuracy</span>
-                <span className="font-bold">{stats.modelBrier !== null ? `${stats.modelAccuracy}%` : '—'}</span>
-              </div>
-            </div>
-            <Badge variant={stats.modelBrier !== null && stats.modelBrier < 0.15 ? 'default' : 'secondary'} className="w-full justify-center">
-              {stats.modelBrier === null ? 'Waiting for scored outcomes' : stats.modelBrier < 0.15 ? 'Excellent' : stats.modelBrier < 0.25 ? 'Good' : 'Needs Tuning'}
-            </Badge>
-          </CardContent>
-        </Card>
-
-        <Card className="rounded-2xl border border-primary/10 bg-background/80 backdrop-blur shadow-lg shadow-primary/5">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Clock size={20} className="text-primary" />
-              Prediction Volume
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Total</span>
-              <span className="font-semibold">{stats.totalPredictions}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Completed</span>
-                                    <span className="font-semibold">{stats.completedPredictions}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Pending</span>
-              <span className="font-semibold">{stats.pendingPredictions}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Snow Days Logged</span>
-              <span className="font-semibold">{stats.snowDays}</span>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
 
       <div className="grid md:grid-cols-2 gap-8">
         <Card className="rounded-2xl border border-primary/10 bg-background/80 backdrop-blur shadow-lg shadow-primary/5">
@@ -286,12 +283,12 @@ export function AccuracyView() {
                         <XAxis
                           dataKey="date"
                           tick={{ fontSize: 10 }}
-                          tickFormatter={(date) => new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                          tickFormatter={(date) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Detroit' })}
                           interval="preserveStartEnd"
                         />
                         <YAxis tick={{ fontSize: 10 }} domain={[0, 0.5]} />
                         <Tooltip
-                          labelFormatter={(date) => new Date(date).toLocaleDateString()}
+                          labelFormatter={(date) => schoolDateLabel(date, true)}
                           formatter={(value: number) => [value.toFixed(3), 'Brier']}
                         />
                         <Line
@@ -314,11 +311,11 @@ export function AccuracyView() {
                     <XAxis
                       dataKey="date"
                       tick={{ fontSize: 12 }}
-                      tickFormatter={(date) => new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                      tickFormatter={(date) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Detroit' })}
                     />
                     <YAxis tick={{ fontSize: 12 }} domain={[0, 0.5]} />
                     <Tooltip
-                      labelFormatter={(date) => new Date(date).toLocaleDateString()}
+                      labelFormatter={(date) => schoolDateLabel(date, true)}
                       formatter={(value: number) => [value.toFixed(3), 'Brier']}
                     />
                     <Line
@@ -398,11 +395,7 @@ export function AccuracyView() {
                 <div key={`${record.date}-${record.recordedAt}`} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 rounded-xl border border-border/60 bg-card/80 shadow-sm">
                   <div className="space-y-1.5">
                     <div className="text-sm font-medium">
-                      {new Date(record.date).toLocaleDateString(undefined, {
-                        weekday: 'short',
-                        month: 'short',
-                        day: 'numeric'
-                      })}
+                      {schoolDateLabel(record.date, true)}
                     </div>
                     <div className="text-sm text-muted-foreground">
                       Model: {typeof record.modelPrediction === 'number' ? `${record.modelPrediction}%` : '—'}
@@ -430,6 +423,7 @@ export function AccuracyView() {
           </div>
         </CardContent>
       </Card>
+      </>}
     </div>
   )
 }
