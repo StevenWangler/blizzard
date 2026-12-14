@@ -39,6 +39,8 @@ The replay also excludes scheduled days off, March 13 because the district annou
 
 ## Recording future competition calls
 
+For the evening competition, confirm that the 6:17 p.m. Eastern run has published for the intended school date before recording RHS. The schedule marks the start of the run. Submitting earlier would freeze an earlier forecast.
+
 At the agreed submission time, before the district announces its decision and before local midnight, dispatch **Log Blizzard Outcome** on main. Choose **lock-matchup**, enter the target school date and the RHS percentage. The workflow pairs it with the Blizzard forecast available in the data history at dispatch and records both percentages, the forecast issue time, dispatch time and revision. A later public update can change the live forecast. Competition scoring reads the frozen pair. Use the usual outcome action after the school decision.
 
 Historical entries can still be scored from their recorded percentages and are marked as having no submission time. The standings count which team was closer each day and report ties. The class's official season points formula is unknown.

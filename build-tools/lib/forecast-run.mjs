@@ -24,7 +24,8 @@ export function weatherPrompt(weather, date, daysAhead) {
     totalsnow_cm: target.day.totalsnow_cm, totalprecip_mm: target.day.totalprecip_mm, condition: target.day.condition?.text }
   const alerts = (weather.alerts?.alert ?? []).map(({ event, headline, severity, areas, effective, expires, desc }) =>
     ({ event, headline, severity, areas, effective, expires, desc }))
-  return `Weather for ${weather.location.name}, ${weather.location.region}. Target school date: ${date} (${daysAhead} days ahead). Hourly times are local.\n${JSON.stringify({ current, targetDay, hourly, alerts })}`
+  const evidence = { current, targetDay, pointForecast: weather.pointForecast, hourly, alerts }
+  return `Weather for ${weather.location.name}, ${weather.location.region}. Target school date: ${date} (${daysAhead} days ahead). Hourly times are local.\n${JSON.stringify(evidence)}`
 }
 
 export function morningWeather(weather, date) {
