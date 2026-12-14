@@ -5,8 +5,10 @@ The scheduled workflow and local generator use one OpenAI agent for each forecas
 ## From weather to probability
 
 1. The generator chooses the next school date in district time, skipping weekends and recorded days off. The scheduled run fetches fresh hourly weather and active alerts from the National Weather Service for Rockford. It requires coverage of the target date.
-2. The forecaster receives hourly weather for the target date and preceding day, provider alerts and the issue time. It considers snow, freezing precipitation, refreeze, visibility and extreme cold during bus hours. It can use hosted web search for a dated, geographically relevant report when one could change the probability. The prompt requires it to distinguish observed roads from forecast hazards.
+2. The forecaster receives hourly weather for the target date and preceding day, provider alerts and the issue time. The NWS input also includes Rockford point forecast periods covering the lead-up to the bus run. Local snowfall ranges keep their original wording and time windows. If the point forecast is stale or unavailable, the run continues with hourly weather and alerts. The forecaster can search for dated local evidence and distinguishes observed roads from forecast hazards.
 3. The SDK checks the structured output. The generator validates the final forecast and saves the probability, rationale, morning weather measurements and full provider response alongside the pending outcome. Missing hourly measurements stay unknown. An unsuccessful run preserves the last valid snapshot.
+
+Today and the forecast brief use the same short `student_summary` to explain how local conditions affect school travel. Older reports fall back to a weather fact.
 
 The generator defaults to GPT-5.2 with high reasoning. Set `OPENAI_FORECAST_MODEL` to select a different model. Existing coordinator-model configuration is accepted as a fallback. A transient failure gets one additional attempt under a shared deadline. Each attempt is metered.
 

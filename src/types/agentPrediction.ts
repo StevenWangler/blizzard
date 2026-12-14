@@ -280,6 +280,7 @@ interface LegacyPrediction {
     snow_day_probability: number
     confidence_level: 'very_low' | 'low' | 'moderate' | 'high' | 'very_high'
     primary_factors: string[]
+    student_summary?: string
     timeline: {
       conditions_start: string
       peak_impact_time: string

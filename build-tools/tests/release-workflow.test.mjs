@@ -6,14 +6,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { nwsRockfordWeather } from '../lib/nws-weather.mjs'
+import { weatherPrompt, morningWeather } from '../lib/forecast-run.mjs'
 import { nextSchoolTarget } from '../lib/forecast-integrity.mjs'
 
 const target = '2026-11-30'
 const updated = '2026-11-26T16:00:00Z'
 const now = Date.parse(updated)
-function transport(hours = 24, updateTime = updated) {
+function transport(hours = 24, updateTime = updated, pointPeriods = []) {
   return async url => {
     if (url.includes('/alerts/')) return Response.json({ features: [] })
+    if (url.endsWith('/forecast')) return Response.json({ properties: { updateTime, periods: pointPeriods } })
     const periods = Array.from({ length: hours }, (_, h) => ({
       startTime: target + 'T' + String(h).padStart(2, '0') + ':00:00-05:00',
       temperatureUnit: 'F', temperature: 30, shortForecast: 'Cloudy', windSpeed: '5 to 10 mph'
@@ -21,6 +23,46 @@ function transport(hours = 24, updateTime = updated) {
     return Response.json({ properties: { updateTime, periods } })
   }
 }
+
+test('Rockford point totals keep their local periods and qualifiers separate from advisory amounts', async () => {
+  const overnight = {
+    startTime: '2026-11-29T18:00:00-05:00', endTime: '2026-11-30T06:00:00-05:00',
+    detailedForecast: 'New snow accumulation of less than one inch possible.'
+  }
+  const daytime = {
+    startTime: overnight.endTime, endTime: '2026-11-30T18:00:00-05:00',
+    detailedForecast: 'New snow accumulation of 1 to 2 inches possible after noon.'
+  }
+  const periods = [
+    { startTime: '2026-11-28T06:00:00-05:00', endTime: '2026-11-28T18:00:00-05:00', detailedForecast: 'Earlier snow' },
+    overnight, daytime,
+    { startTime: daytime.endTime, endTime: '2026-12-01T06:00:00-05:00', detailedForecast: 'Later snow' }
+  ]
+  const data = await nwsRockfordWeather(target, transport(24, updated, periods), now)
+  data.alerts.alert.push({ desc: 'Regional total of 1 to 3 inches.' })
+  const evidence = JSON.parse(weatherPrompt(data, target, 4).split('\n')[1])
+  assert.deepEqual(evidence.pointForecast.periods, [overnight, daytime])
+  assert.equal(evidence.pointForecast.updatedAt, updated)
+  assert.equal(evidence.pointForecast.url, data.source.forecast.replace('/hourly', ''))
+  assert.equal(evidence.alerts[0].desc, 'Regional total of 1 to 3 inches.')
+  assert.equal(morningWeather(data, target).snowInches, null)
+})
+
+test('missing, stale or malformed optional point data does not block a valid hourly forecast', async () => {
+  const hourly = transport()
+  for (const point of [
+    () => new Response(null, { status: 503 }),
+    () => Response.json({ properties: { updateTime: '2026-11-22T16:00:00Z', periods: [{
+      startTime: '2026-11-29T18:00:00-05:00', endTime: '2026-11-30T06:00:00-05:00', detailedForecast: 'Heavy snow.'
+    }] } }),
+    () => Response.json({ properties: { updateTime: updated, periods: [null] } })
+  ]) {
+    const data = await nwsRockfordWeather(target, url => url.endsWith('/forecast') ? point() : hourly(url), now)
+    assert.equal(data.pointForecast, undefined)
+    assert.equal(data.forecast.forecastday[0].hour.length, 24)
+    assert.doesNotMatch(weatherPrompt(data, target, 4), /pointForecast/)
+  }
+})
 
 test('Rockford NWS uses local target hours and preserves missing wind speed and accumulation', async () => {
   const data = await nwsRockfordWeather(target, transport(), now)

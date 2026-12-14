@@ -6,6 +6,7 @@ import { join } from 'node:path'
 export const FinalPredictionSchema = z.object({
   snow_day_probability: z.number().int().finite().min(0).max(100),
   confidence_level: z.enum(['very_low', 'low', 'moderate', 'high', 'very_high']),
+  student_summary: z.string().min(1).max(160),
   primary_factors: z.array(z.string().min(1)).min(1),
   timeline: z.object({ conditions_start: z.string(), peak_impact_time: z.string(), conditions_improve: z.string() }),
   decision_rationale: z.string().min(1),
@@ -15,8 +16,11 @@ export const FinalPredictionSchema = z.object({
   next_evaluation_time: z.string()
 })
 
+// Older published forecasts predate the student summary. New model outputs require it.
+const savedPrediction = FinalPredictionSchema.partial({ student_summary: true })
+
 export function validateFinal(value) {
-  const parsed = FinalPredictionSchema.safeParse(boundedJson(value))
+  const parsed = savedPrediction.safeParse(boundedJson(value))
   if (!parsed.success) throw new Error('Forecast output failed validation; last valid forecast preserved')
   return parsed.data
 }

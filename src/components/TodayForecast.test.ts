@@ -25,9 +25,21 @@ describe('Today forecast content', () => {
     expect(html).toContain('Past calls')
   })
 
-  it('shows the bus-run high when the single forecaster has no snowfall total', () => {
+  it('explains the published percentage with the student summary even when hourly snow totals are missing', () => {
+    const summary = 'Wet roads could refreeze overnight, though snow should taper before buses run.'
     const html = render(report({
-      architecture: 'single-forecaster-v1', meteorology: undefined, final: { snow_day_probability: 3 },
+      architecture: 'single-forecaster-v1', meteorology: undefined,
+      final: { snow_day_probability: 32, student_summary: summary },
+      morningWeather: { snowInches: null, morningHighF: 27, alerts: [] },
+    }))
+    expect(html).toContain('32</span><small>%')
+    expect(html).toContain(summary)
+    expect(html).not.toContain('High of 27°F')
+  })
+
+  it.each([undefined, '   ', 'x'.repeat(161), 'See https://example.org', 12])('falls back to the bus-run high for an unusable summary (%s)', student_summary => {
+    const html = render(report({
+      architecture: 'single-forecaster-v1', meteorology: undefined, final: { snow_day_probability: 3, student_summary },
       morningWeather: { snowInches: null, overnightLowF: 31, morningHighF: 33, maxWindMph: 8, iceType: null, alerts: [] },
     }))
     expect(html).toContain('3</span><small>%')

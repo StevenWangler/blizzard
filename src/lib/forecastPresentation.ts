@@ -51,8 +51,12 @@ export function reportWeather(prediction: AgentPrediction | null): MorningWeathe
   }
 }
 
-/** One plain weather fact from the report; this never changes its probability. */
+/** Prefer the forecaster's explanation, falling back to measured facts for older reports. */
 export function forecastReason(prediction: AgentPrediction | null): string {
+  const summary = prediction?.final?.student_summary
+  if (typeof summary === 'string' && summary.trim() && summary.length <= 160 && !/https?:\/\//i.test(summary)) {
+    return summary.trim()
+  }
   const { iceType, snowInches: snow, overnightLowF: low, maxWindMph: wind, morningHighF } = reportWeather(prediction)
   const amount = (value: number) => Number(value.toFixed(1))
   if (iceType === 'freezing_rain') return 'Freezing rain expected.'

@@ -103,6 +103,7 @@ test('local, scheduled and frozen CLI runs use only the forecaster and isolate t
   const saved = await readFile(file, 'utf8')
   const snapshot = JSON.parse(saved)
   assert.equal(snapshot.architecture, 'single-forecaster-v1')
+  assert.equal(snapshot.final.student_summary, 'Synthetic offline fixture')
   assert.equal(snapshot.final.snow_day_probability, 50)
   assert.ok(!('meteorology' in snapshot) && !('collaboration' in snapshot))
   const frozen = join(temp, 'legacy.json')
