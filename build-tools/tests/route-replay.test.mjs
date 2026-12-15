@@ -12,6 +12,22 @@ const cutoff = '2026-01-27T01:00:00Z'
 const revision = '1'.repeat(40)
 const forecast = { targetDate: date, timestamp: validTime, probability: 20, confidence: 'high' }
 const pending = { date, actualSnowDay: null, modelProbability: 20, predictionTimestamp: validTime }
+
+test('class percentages retain decimals when locked or reported with the outcome', () => {
+  const input = { date, outcome: 'school-open', rhsPrediction: '36.83%' }
+  const locked = lockMatchup(date, '36.83', pending, forecast, cutoff, revision)
+  assert.equal(locked.competitionSubmission.rhsPrediction, 36.83)
+  assert.equal(buildOutcome(input, locked).rhsPrediction, 36.83)
+  const result = buildOutcome(input, pending)
+  assert.equal(result.rhsPrediction, 36.83)
+  assert.equal(result.predictionTimestamp, validTime)
+  assert.equal(result.competitionSubmission, undefined)
+  assert.equal(buildOutcome({ ...input, rhsPrediction: '0.5' }, pending).rhsPrediction, 0.5)
+  assert.throws(() => buildOutcome({ ...input, blizzardPrediction: '21.5' }, pending))
+  assert.throws(() => buildOutcome({ ...input, rhsPrediction: '100.01' }, pending))
+  assert.throws(() => buildOutcome({ ...input, rhsPrediction: '36.8' }, locked))
+})
+
 function fixture(probability = 20) {
   const days = ['2026-01-26', date].map(day => ({ date: day,
     hour: Array.from({ length: 24 }, (_, i) => ({

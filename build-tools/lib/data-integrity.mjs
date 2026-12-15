@@ -13,21 +13,21 @@ export function calendarDate(value) {
   return value
 }
 
-// Stored estimates are percentages and may have legacy decimal precision. New overrides must be whole percentages.
-export function probability(value, { optional = true, stored = false } = {}) {
+// Stored estimates and class picks may have decimals. Blizzard overrides use whole percentages.
+export function probability(value, { optional = true, stored = false, allowDecimal = false } = {}) {
   if (stored && value !== null && value !== undefined && typeof value !== 'number') throw new Error('Stored probability must be numeric')
   if (value === undefined || value === null || (typeof value === 'string' && value.trim() === '')) {
     if (optional) return null
     throw new Error('Probability is required')
   }
   if (typeof value === 'string') {
-    if (!/^\d+(?:\.\d+)?%?$/.test(value.trim())) throw new Error('Probability must be a whole percentage from 0–100')
+    if (!/^\d+(?:\.\d+)?%?$/.test(value.trim())) throw new Error('Probability must be a percentage from 0–100')
     value = Number(value.trim().replace(/%$/, ''))
   }
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) {
     throw new Error('Probability must be a percentage from 0–100')
   }
-  if (!stored && !Number.isInteger(value)) throw new Error('Probability must be a whole percentage from 0–100')
+  if (!stored && !allowDecimal && !Number.isInteger(value)) throw new Error('Probability must be a whole percentage from 0–100')
   return value
 }
 
