@@ -1,14 +1,15 @@
 {
   "architecture": "single-forecaster-v1",
-  "probability": 2,
+  "probability": 5,
   "confidence": "moderate",
   "primary_factors": [
-    "The main risk is leftover meltwater or slush refreezing on local bus routes. Pavement moisture, traction, and treatment are unknown.",
-    "The Rockford forecast does not call for accumulating snow or freezing rain. The chance of precipitation is 1–2% during the 6–8 a.m. bus window, and no local snowfall amount is specified.",
-    "Bus-hour temperatures of 22–23°F with winds near 1 mph do not point to dangerous wind chills or significant drifting. No visibility problem is indicated for the morning."
+    "The 6–8 a.m. bus window is forecast to be 22–23°F with a 1–2% chance of precipitation and winds around 1 mph.",
+    "Any leftover moisture could freeze overnight. Pavement conditions and treatment on local bus routes are unknown.",
+    "The Rockford point forecast does not call for accumulating snow or freezing rain before school. It gives no local accumulation amount.",
+    "Significant drifting, poor visibility and dangerous wind chills are not expected in Rockford during the morning bus run."
   ],
-  "decision_rationale": "As of 1:27 p.m. EST on December 15, a districtwide full-day closure looks unlikely. The supplied NWS Grand Rapids Rockford point forecast (`https://api.weather.gov/gridpoints/GRR/44,54/forecast`), updated at 1:21 p.m. EST, calls for a mostly cloudy night and a partly sunny Wednesday, with no new snow or freezing rain mentioned. An earlier NWS Rockford forecast, updated December 14 at 2:36 p.m. EST, showed an advisory ending at 7 a.m. December 15. That earlier snow makes leftover meltwater plausible, but it does not establish that roads were wet at issue time. The mostly dry overnight forecast leaves several hours for inspection and any needed treatment before the early-morning decision and bus runs, but no road-specific pavement or treatment report was verified. ([forecast.weather.gov](https://forecast.weather.gov/MapClick.php?CityName=Rockford&e=0&site=GRR&state=MI&textField1=43.1262&textField2=-85.5566&utm_source=openai))\n\nIn the supplied NOAA Aviation Weather Center METARs (`https://aviationweather.gov/api/data/metar?ids=K8D4,KGRR&format=json&hours=6`), nearby Sparta warmed from 28°F at 10:35 a.m. to 36°F at 1:15 p.m. EST, close to Rockford’s 1 p.m. forecast of 37°F. Sparta winds went from calm to 5–7 mph and were 5 mph at the last report, matching the 1 p.m. forecast speed. Grand Rapids, used for regional context, warmed from 28°F at 10:53 a.m. to 31°F at 12:53 p.m., with winds rising from 5 to 9 mph; it was cooler and windier than the Rockford forecast near 1 p.m. Visibility held at 10 miles or more at both airports. Weather codes were missing, so snow intensity was unknown. These observations do not establish pavement conditions on bus routes. Verified widespread ice before bus dispatch would raise the estimate; isolated slick spots are less likely to cause a full-day closure. Rockford Public Schools makes the decision.",
-  "timestamp": "2026-12-15T18:27:52.453Z",
+  "decision_rationale": "A districtwide, full-day closure is unlikely. The supplied NWS Rockford point forecast (https://api.weather.gov/gridpoints/GRR/44,54/forecast), updated December 15 at 6:03 p.m. EST, calls for mostly cloudy conditions from 6 p.m. to 6 a.m. and partly sunny conditions from 6 a.m. to 6 p.m. The mostly dry overnight window leaves time for treatment before the early decision and bus run, but does not establish that treatment occurred. The NWS Grand Rapids discussion (https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi), issued December 15 at 3:03 p.m. EST, focused heavier lake-effect snow near and west of US 31 rather than around Rockford. ([ready2.arl.noaa.gov](https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi&utm_source=openai)) No verified road-specific pavement or treatment report was found for local bus routes. Widespread ice confirmed before buses leave would raise the estimate. Rockford Public Schools makes the decision.",
+  "timestamp": "2026-12-15T23:22:24.878Z",
   "targetDate": "2026-12-16",
   "targetDayName": "Wednesday",
   "daysAhead": 1,
