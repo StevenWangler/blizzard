@@ -17,7 +17,7 @@ export function CompetitionScoreboard({ standings, compact = false }: { standing
     : current?.competitionSubmission ? 'Picks locked' : current?.rhsPrediction != null ? 'School outcome pending' : 'Awaiting RHS pick'
   const matchup = current && status === 'ready' && <section className="faceoff-result">
     <header><strong>{compact ? 'Forecast face-off' : 'Current matchup'}</strong>
-      <time dateTime={current.date}>{schoolDateLabel(current.date, !compact)}</time></header>
+      <time dateTime={current.date}>{schoolDateLabel(current.date, true)}</time></header>
     <h3 className="faceoff-status">{statusLabel}</h3>
     {current.rhsPrediction != null && <dl>
       <div><dt>Blizzard AI</dt><dd>{current.modelProbability}%</dd></div>

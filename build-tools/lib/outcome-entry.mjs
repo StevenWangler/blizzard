@@ -21,7 +21,7 @@ export function savedPrediction(summary, prediction, date) {
 // another run publishes before this job leaves the queue.
 export function lockMatchup(date, rhs, existing, forecast, lockedAt, revision, snapshot = null, observation = null) {
   calendarDate(date)
-  const rhsPrediction = probability(rhs, { optional: false })
+  const rhsPrediction = probability(rhs, { optional: false, allowDecimal: true })
   if (existing?.competitionSubmission) {
     const locked = existing.competitionSubmission
     if (locked.rhsPrediction !== rhsPrediction) throw new Error('This matchup already has a locked class submission')
@@ -47,7 +47,7 @@ export function buildOutcome(input, existing = null, forecast = null, actor = 'u
     if (input[key] != null && typeof input[key] !== 'string') throw new Error(`Invalid ${key}`)
   }
   const manual = probability(input.blizzardPrediction)
-  const rhs = probability(input.rhsPrediction)
+  const rhs = probability(input.rhsPrediction, { allowDecimal: true })
   if (existing?.competitionSubmission && rhs !== null && rhs !== existing.competitionSubmission.rhsPrediction) {
     throw new Error('Class forecast differs from the locked submission')
   }

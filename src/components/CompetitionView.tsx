@@ -136,7 +136,7 @@ export function CompetitionView({ standings }: { standings: CompetitionStandings
         date: h.date,
         blizzardWins,
         rhsWins,
-        displayDate: new Date(h.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+        displayDate: new Date(h.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
       }
     })
   }, [headToHead])
@@ -366,16 +366,12 @@ export function CompetitionView({ standings }: { standings: CompetitionStandings
               >
                 <div className="flex items-center gap-4">
                   <div className="flex flex-wrap items-center gap-3 text-left sm:block sm:text-center sm:min-w-[80px]">
-                    <div className="text-sm font-medium">
-                      {new Date(match.date + 'T12:00:00').toLocaleDateString(undefined, {
-                        weekday: 'short', 
-                        month: 'short', 
-                        day: 'numeric' 
-                      })}
-                    </div>
+                    <time dateTime={match.date} className="block text-sm font-medium">
+                      {schoolDateLabel(match.date, true)}
+                    </time>
                     <Badge variant={match.actual ? 'destructive' : 'secondary'} className="mt-1">
                       <Snowflake size={12} className="mr-1" />
-                      {match.actual ? 'Snow Day' : 'School'}
+                      {match.actual ? 'Snow day' : 'School open'}
                     </Badge>
                     {match.lockedAt && <div className="text-xs text-muted-foreground">Locked before school day</div>}
                   </div>

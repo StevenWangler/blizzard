@@ -12,8 +12,9 @@ import { nextSchoolTarget } from '../lib/forecast-integrity.mjs'
 const target = '2026-11-30'
 const updated = '2026-11-26T16:00:00Z'
 const now = Date.parse(updated)
-function transport(hours = 24, updateTime = updated, pointPeriods = []) {
+function transport(hours = 24, updateTime = updated, pointPeriods = [], observations = []) {
   return async url => {
+    if (url.startsWith('https://aviationweather.gov/')) return Response.json(observations)
     if (url.includes('/alerts/')) return Response.json({ features: [] })
     if (url.endsWith('/forecast')) return Response.json({ properties: { updateTime, periods: pointPeriods } })
     const periods = Array.from({ length: hours }, (_, h) => ({
@@ -23,6 +24,37 @@ function transport(hours = 24, updateTime = updated, pointPeriods = []) {
     return Response.json({ properties: { updateTime, periods } })
   }
 }
+
+test('fresh airport trends retain timing, weather intensity, units and station identity', async () => {
+  const seconds = now / 1000
+  const latest = { icaoId: 'K8D4', obsTime: seconds - 60, temp: -5, wspd: 0, visib: '10+' }
+  const reports = [
+    latest, { ...latest, icaoId: 'KGRR', visib: 2, wxString: 'SN' },
+    { ...latest, obsTime: seconds - 3600, wspd: 10, visib: 0.5, wxString: '+SN BR' },
+    { ...latest, obsTime: seconds - 4 * 3600 }, { ...latest, obsTime: seconds + 60 },
+    { ...latest, obsTime: seconds - 30, receiptTime: new Date(now + 1000).toISOString() },
+    { ...latest, icaoId: 'KXYZ' }, null
+  ]
+  const data = await nwsRockfordWeather(target, transport(24, updated, [], reports), now)
+  const { observations } = JSON.parse(weatherPrompt(data, target, 4).split('\n')[1])
+  assert.deepEqual(observations.series.map(s => s.id), ['K8D4', 'KGRR'])
+  assert.deepEqual(observations.series[0].samples, [
+    { observedAt: '2026-11-26T15:00:00.000Z', temp_f: 23, wind_mph: 12, visibility_miles: 0.5, weatherCode: '+SN BR' },
+    { observedAt: '2026-11-26T15:59:00.000Z', temp_f: 23, wind_mph: 0, visibility_miles: '10+', weatherCode: null }
+  ])
+  assert.equal(observations.series[1].samples[0].weatherCode, 'SN')
+  assert.equal(morningWeather(data, target).minVisibilityMiles, null)
+})
+
+test('unavailable or stale stations never prevent a forecast or imply clear conditions', async () => {
+  const hourly = transport()
+  const stale = { icaoId: 'K8D4', obsTime: now / 1000 - 91 * 60, visib: '10+' }
+  for (const response of [new Response(null, { status: 504 }), Response.json([stale]), Response.json({})]) {
+    const data = await nwsRockfordWeather(target, url => url.includes('/metar?') ? response : hourly(url), now)
+    assert.equal(data.observations, undefined)
+    assert.doesNotMatch(weatherPrompt(data, target, 4), /observations/)
+  }
+})
 
 test('Rockford point totals keep their local periods and qualifiers separate from advisory amounts', async () => {
   const overnight = {

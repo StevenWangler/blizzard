@@ -4,6 +4,35 @@ import { readResponseJson } from './bounded-response.mjs'
 const pointUrl = 'https://api.weather.gov/gridpoints/GRR/44,54/forecast'
 const hourlyUrl = pointUrl + '/hourly'
 const alertsUrl = 'https://api.weather.gov/alerts/active?point=43.1152,-85.5136'
+const stationUrl = 'https://aviationweather.gov/api/data/metar?ids=K8D4,KGRR&format=json&hours=6'
+const stations = { K8D4: 'Sparta / Paul C. Miller Airport', KGRR: 'Grand Rapids / Gerald R. Ford Airport' }
+
+// Preserve each station's trend separately. METAR observation times are Unix seconds.
+function stationObservations(reports, now) {
+  if (!Array.isArray(reports)) throw new Error('Invalid METAR response')
+  const series = []
+  for (const [id, name] of Object.entries(stations)) {
+    const samples = new Map()
+    for (const report of reports) {
+      if (report?.icaoId !== id || !Number.isInteger(report.obsTime)) continue
+      const observed = report.obsTime * 1000
+      if (observed > now || now - observed > 3 * 3600000) continue
+      if (report.receiptTime != null && !(Date.parse(report.receiptTime) <= now)) continue
+      const { temp, visib, wspd, wxString } = report
+      const temp_f = Number.isFinite(temp) && temp >= -80 && temp <= 60 ? Math.round(temp * 1.8 + 32) : null
+      const visibility_miles = visib === '10+' || (Number.isFinite(visib) && visib >= 0 && visib <= 100) ? visib : null
+      const wind_mph = Number.isFinite(wspd) && wspd >= 0 && wspd <= 200 ? Math.round(wspd * 1.15078) : null
+      const weatherCode = typeof wxString === 'string' && /^[A-Z+ -]{2,40}$/.test(wxString) ? wxString : null
+      if (temp_f === null && visibility_miles === null && wind_mph === null && !weatherCode) continue
+      samples.set(observed, { observedAt: new Date(observed).toISOString(), temp_f, visibility_miles, wind_mph, weatherCode })
+    }
+    const times = [...samples.keys()].sort((a, b) => a - b)
+    if (!times.length || now - times.at(-1) > 90 * 60000) continue
+    series.push({ id, name, samples: times.slice(-12).map(time => samples.get(time)) })
+  }
+  if (!series.length) throw new Error('No fresh station reports')
+  return { url: stationUrl, series }
+}
 
 function fresh(updateTime, now) {
   const age = now - Date.parse(updateTime)
@@ -31,20 +60,26 @@ function rockfordPointForecast({ properties }, targetDate, now) {
 }
 
 export async function nwsRockfordWeather(targetDate, transport = fetch, now = Date.now()) {
-  async function get(url) {
+  async function get(url, accept = 'application/geo+json') {
     const response = await transport(url, {
-      headers: { 'User-Agent': 'Blizzard forecast (https://www.blizzardbot.ai)', Accept: 'application/geo+json' },
+      headers: { 'User-Agent': 'Blizzard forecast (https://www.blizzardbot.ai)', Accept: accept },
       signal: AbortSignal.timeout(15000)
     })
     if (!response.ok) throw new Error('National Weather Service returned HTTP ' + response.status)
     return readResponseJson(response)
   }
-  const [forecast, alerts, pointForecast] = await Promise.all([
+  const [forecast, alerts, pointForecast, observations] = await Promise.all([
     get(hourlyUrl), get(alertsUrl),
     get(pointUrl)
       .then(data => rockfordPointForecast(data, targetDate, now))
       .catch(() => {
         console.warn('Rockford point forecast unavailable. Using hourly weather and alerts.')
+        return undefined
+      }),
+    get(stationUrl, 'application/json')
+      .then(data => stationObservations(data, now))
+      .catch(() => {
+        console.warn('Nearby observations unavailable. Continuing without station evidence.')
         return undefined
       })
   ])
@@ -72,7 +107,7 @@ export async function nwsRockfordWeather(targetDate, transport = fetch, now = Da
     return { date, hour, day: { mintemp_f: Math.min(...temps), maxtemp_f: Math.max(...temps) } }
   })
   return { location: { name: 'Rockford', region: 'Michigan', tz_id: 'America/Detroit' },
-    source: { forecast: hourlyUrl, updatedAt: updateTime }, forecast: { forecastday }, pointForecast,
+    source: { forecast: hourlyUrl, updatedAt: updateTime }, forecast: { forecastday }, pointForecast, observations,
     alerts: { alert: alerts.features.map(({ properties: a }) => ({ event: a.event, headline: a.headline,
       severity: a.severity, areas: a.areaDesc, effective: a.effective, expires: a.expires, desc: a.description })) } }
 }
