@@ -1,66 +1,65 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 5,
+    "snow_day_probability": 3,
     "confidence_level": "low",
-    "student_summary": "Freezing rain could make Monday’s early bus routes slick, but the chance is low and temperatures should rise through the morning.",
+    "student_summary": "A few roads could be slick for Monday’s buses if showers arrive near freezing, but the morning shower chance is low and temperatures should rise.",
     "primary_factors": [
-      "The main concern is a slight chance of freezing rain from about 1 to 7 a.m. EST on Monday, January 4, overlapping the early decision and the start of the 6–8 a.m. bus run. The hourly forecast shows a 15% precipitation chance in that window, not a 15% closure chance.",
-      "The NWS point forecast gives a Sunday night low near 31°F, while the hourly forecast shows 33–34°F during the icing window. Ice could form where pavement stays below freezing, but Sunday is forecast to be mostly dry, so there is no clear signal for widespread refreezing of wet roads.",
-      "Rain showers become possible around 7 a.m., with a high near 43°F. Snow showers do not enter the hourly forecast until about 7 p.m.; local ice and snow amounts are unknown. The bus-hour forecast does not point to drifting, poor visibility, or dangerous wind chill.",
-      "Ice forming toward daybreak would leave little time for treatment before the first buses. No verified report establishes pavement temperatures, traction, or treatment on local bus routes for that morning."
+      "The main concern is patchy ice or slush if showers wet cold pavement before buses run. The hourly forecast gives a 19–22% chance of precipitation around the morning bus window, with air temperatures of 31–32°F.",
+      "Freezing rain is not forecast, and Sunday is expected to be mostly dry. Pre-dawn snow and ice amounts, pavement temperatures, and conditions on local bus routes are unknown.",
+      "The hourly forecast shifts toward rain around 7 a.m., with a higher chance of rain in the afternoon as temperatures reach the low 40s. Forecast bus-hour winds near 10 mph do not point to major drifting or dangerous cold. Bus-hour visibility is unknown."
     ],
     "timeline": {
-      "conditions_start": "Monday, January 4, around 1 a.m. EST: a slight chance of freezing rain begins.",
-      "peak_impact_time": "Monday, January 4, roughly 5–8 a.m. EST: any ice could affect the early decision and bus travel, even after freezing rain ends.",
-      "conditions_improve": "Monday, January 4, after about 7 a.m. EST: the forecast shifts to a chance of plain rain, with warming through midmorning. The time when any icy pavement would regain traction is unknown."
+      "conditions_start": "After about 1 a.m. EST Monday, January 4, 2027: a slight chance of rain and snow showers near freezing.",
+      "peak_impact_time": "6–8 a.m. EST Monday: the main bus-travel concern is patchy slickness if showers arrive and pavement is cold enough.",
+      "conditions_improve": "Around 9–11 a.m. EST Monday, air temperatures are forecast to rise from 33°F to 37°F, reducing the risk of new icing. Any slick spots may take longer to clear."
     },
-    "decision_rationale": "A districtwide full-day closure looks unlikely. The supplied NWS Grand Rapids Rockford point forecast (`https://api.weather.gov/gridpoints/GRR/44,54/forecast`), updated December 29 at 1:06 p.m. EST, shows only a slight chance of freezing rain before 7 a.m. Monday, followed by possible rain and warming. The NWS Grand Rapids area discussion issued December 29 at 12:47 p.m. EST (`https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi`) supports a regional chance of rain early next week but does not establish local icing. ([ready2.arl.noaa.gov](https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi)) The supplied NOAA airport reports (`https://aviationweather.gov/api/data/metar?ids=K8D4,KGRR&format=json&hours=6`) show nearby Sparta warming from 28°F to 34°F between 10:35 a.m. and 1:16 p.m. EST on December 29, with 2–3 mph winds. Grand Rapids, used for regional context, warmed from 31°F to 36°F between 10:53 a.m. and 12:53 p.m., with winds easing from 6 to 5 mph. Both stayed at 10+ miles of visibility; missing weather codes leave snow intensity unknown. No matching December 29 hourly forecast was supplied, and these observations cannot establish January 4 road conditions. A colder or longer icing forecast, or verified slick conditions across multiple bus routes before departure, would raise the estimate. Rockford Public Schools makes the closure decision.",
+    "decision_rationale": "A districtwide, full-day closure on Monday, January 4, is unlikely. The supplied NWS Rockford point forecast (`https://api.weather.gov/gridpoints/GRR/44,54/forecast`), updated December 29 at 6:03 p.m. EST, gives a slight chance of mixed showers after 1 a.m. in the overnight period ending at 6 a.m., with a low near 29°F. Its 6 a.m.–6 p.m. period gives a chance of rain and snow showers and a high near 43°F, but no accumulation amount. The hourly forecast places the greater chance of precipitation after the bus run. No dated local forecast was found that quantified snow or ice before buses. The NWS Grand Rapids area discussion, issued December 29 at 1:56 p.m. EST (`https://www.ready.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi`), also favored a dry weekend followed by returning rain chances. ([ready.noaa.gov](https://www.ready.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi&utm_source=openai)) If showers start near 1 a.m., there could be several hours for crews to assess and treat roads before the first buses; showers arriving near dawn would leave less time. Treatment and traction are not verified. In the supplied December 29 NOAA airport reports, nearby Sparta cooled from 36°F to 32°F between 3:36 and 5:56 p.m. EST, with winds easing to 1 mph. Grand Rapids cooled from 38°F to 35°F between 3:53 and 5:53 p.m., with winds of 5–8 mph. Both stayed at 10+ miles of visibility, and missing weather codes leave snow intensity unknown. No matching December 29 hourly forecast was supplied for comparison, and those observations do not establish January 4 road conditions. Six days out, an earlier, colder band of precipitation or a clearer signal for ice before dawn would raise the estimate. Rockford Public Schools makes the decision.",
     "alternative_scenarios": [
       {
-        "scenario": "School opens on time",
-        "probability": 88,
-        "impact": "The early precipitation misses Rockford, falls as plain rain, or leaves too little ice to disrupt bus travel."
+        "scenario": "Normal schedule",
+        "probability": 93,
+        "impact": "Showers miss most routes before buses, or any snow or ice is too isolated to disrupt service."
       },
       {
-        "scenario": "Weather delay without a full-day closure",
-        "probability": 7,
-        "impact": "Patchy ice affects early routes, but traction improves enough later in the morning for buses to run."
+        "scenario": "Delayed start",
+        "probability": 4,
+        "impact": "Patchy morning slickness makes some routes difficult at first, but conditions improve enough for a later start."
       },
       {
         "scenario": "Districtwide full-day weather closure",
-        "probability": 5,
-        "impact": "Icing is more widespread or lasts longer than forecast, leaving multiple bus routes unsafe without enough time for improvement."
+        "probability": 3,
+        "impact": "A colder or wetter forecast verifies, and enough snow or ice develops before dawn to make bus travel unsafe across the district."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Recheck the Sunday evening point forecast and verify traction on representative local bus routes before the Monday decision if icing remains possible."
+        "Recheck precipitation type and accumulation Sunday evening, then verify traction on local bus routes before Monday dispatch if showers are expected."
       ],
       "for_residents": [
-        "Plan for school as usual, check district messages Monday morning, and use caution on sidewalks and at bus stops if freezing rain occurs."
+        "Plan for a normal start, check district messages Monday morning, and allow extra time if roads are slick."
       ],
       "for_authorities": [
-        "If icing develops, share time-stamped pavement and treatment reports for named local road segments; highway reports alone do not establish conditions on neighborhood bus routes."
+        "If slickness develops, share time-stamped pavement and treatment reports for named local roads used by buses."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "Suggested forecast recheck: Sunday, January 3, 2027, at 6 p.m. EST, followed by a pre-dawn route check Monday if icing remains possible."
+    "next_evaluation_time": "Sunday, January 3, 2027, at 4 p.m. EST (suggested forecast recheck)"
   },
-  "evidenceTimestamp": "2026-12-29T18:22:39.950Z",
-  "timestamp": "2026-12-29T18:23:14.951Z",
+  "evidenceTimestamp": "2026-12-29T23:19:46.846Z",
+  "timestamp": "2026-12-29T23:20:17.116Z",
   "targetDate": "2027-01-04",
   "targetDayName": "Monday",
   "daysAhead": 6,
   "location": "Rockford, Michigan",
   "morningWeather": {
     "snowInches": null,
-    "overnightLowF": 33,
+    "overnightLowF": 31,
     "overnightFeelsLikeF": null,
-    "morningHighF": 34,
+    "morningHighF": 32,
     "maxWindMph": 10,
     "minVisibilityMiles": null,
-    "iceType": "freezing_rain",
+    "iceType": null,
     "alerts": []
   },
   "raw_weather_data": {
@@ -71,68 +70,13 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2026-12-29T18:06:14+00:00"
+      "updatedAt": "2026-12-29T23:03:29+00:00"
     },
     "forecast": {
       "forecastday": [
         {
           "date": "2026-12-29",
           "hour": [
-            {
-              "time": "2026-12-29 13:00",
-              "temp_f": 36,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "6 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 6
-            },
-            {
-              "time": "2026-12-29 14:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "6 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 6
-            },
-            {
-              "time": "2026-12-29 15:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "6 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 6
-            },
-            {
-              "time": "2026-12-29 16:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 5
-            },
-            {
-              "time": "2026-12-29 17:00",
-              "temp_f": 35,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "N",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 5
-            },
             {
               "time": "2026-12-29 18:00",
               "temp_f": 33,
@@ -152,7 +96,7 @@
               },
               "wind": "5 mph",
               "wind_dir": "NNW",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 5
             },
             {
@@ -163,7 +107,7 @@
               },
               "wind": "5 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 5
             },
             {
@@ -174,7 +118,7 @@
               },
               "wind": "3 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 3
             },
             {
@@ -185,7 +129,7 @@
               },
               "wind": "3 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 3
             },
             {
@@ -196,13 +140,13 @@
               },
               "wind": "3 mph",
               "wind_dir": "N",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 3
             }
           ],
           "day": {
             "mintemp_f": 27,
-            "maxtemp_f": 37
+            "maxtemp_f": 33
           }
         },
         {
@@ -298,7 +242,7 @@
             },
             {
               "time": "2026-12-30 08:00",
-              "temp_f": 22,
+              "temp_f": 23,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -309,7 +253,7 @@
             },
             {
               "time": "2026-12-30 09:00",
-              "temp_f": 24,
+              "temp_f": 25,
               "condition": {
                 "text": "Cloudy"
               },
@@ -320,7 +264,7 @@
             },
             {
               "time": "2026-12-30 10:00",
-              "temp_f": 27,
+              "temp_f": 28,
               "condition": {
                 "text": "Cloudy"
               },
@@ -331,7 +275,7 @@
             },
             {
               "time": "2026-12-30 11:00",
-              "temp_f": 31,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -342,7 +286,7 @@
             },
             {
               "time": "2026-12-30 12:00",
-              "temp_f": 35,
+              "temp_f": 36,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -375,7 +319,7 @@
             },
             {
               "time": "2026-12-30 15:00",
-              "temp_f": 38,
+              "temp_f": 39,
               "condition": {
                 "text": "Partly Sunny"
               },
@@ -386,7 +330,7 @@
             },
             {
               "time": "2026-12-30 16:00",
-              "temp_f": 38,
+              "temp_f": 37,
               "condition": {
                 "text": "Partly Sunny"
               },
@@ -419,7 +363,7 @@
             },
             {
               "time": "2026-12-30 19:00",
-              "temp_f": 31,
+              "temp_f": 30,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -441,7 +385,7 @@
             },
             {
               "time": "2026-12-30 21:00",
-              "temp_f": 27,
+              "temp_f": 28,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -452,7 +396,7 @@
             },
             {
               "time": "2026-12-30 22:00",
-              "temp_f": 26,
+              "temp_f": 27,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -474,8 +418,8 @@
             }
           ],
           "day": {
-            "mintemp_f": 22,
-            "maxtemp_f": 38
+            "mintemp_f": 23,
+            "maxtemp_f": 39
           }
         },
         {
@@ -516,7 +460,7 @@
             },
             {
               "time": "2026-12-31 03:00",
-              "temp_f": 25,
+              "temp_f": 26,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -527,7 +471,7 @@
             },
             {
               "time": "2026-12-31 04:00",
-              "temp_f": 25,
+              "temp_f": 26,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -538,7 +482,7 @@
             },
             {
               "time": "2026-12-31 05:00",
-              "temp_f": 25,
+              "temp_f": 26,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -566,51 +510,51 @@
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 3
             },
             {
               "time": "2026-12-31 08:00",
-              "temp_f": 27,
+              "temp_f": 26,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 3
             },
             {
               "time": "2026-12-31 09:00",
-              "temp_f": 29,
+              "temp_f": 28,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 5
             },
             {
               "time": "2026-12-31 10:00",
-              "temp_f": 31,
+              "temp_f": 30,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "6 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 6
             },
             {
               "time": "2026-12-31 11:00",
-              "temp_f": 34,
+              "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "7 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 7
             },
             {
@@ -621,7 +565,7 @@
               },
               "wind": "8 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 14,
+              "precipitation_probability_pct": 0,
               "wind_mph": 8
             },
             {
@@ -632,123 +576,123 @@
               },
               "wind": "8 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 8
             },
             {
               "time": "2026-12-31 14:00",
-              "temp_f": 39,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 8
             },
             {
               "time": "2026-12-31 15:00",
-              "temp_f": 39,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 8
             },
             {
               "time": "2026-12-31 16:00",
-              "temp_f": 39,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "7 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 7
             },
             {
               "time": "2026-12-31 17:00",
-              "temp_f": 38,
+              "temp_f": 39,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "6 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 6
             },
             {
               "time": "2026-12-31 18:00",
-              "temp_f": 36,
+              "temp_f": 37,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "6 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 2,
               "wind_mph": 6
             },
             {
               "time": "2026-12-31 19:00",
+              "temp_f": 36,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "5 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 4,
+              "wind_mph": 5
+            },
+            {
+              "time": "2026-12-31 20:00",
               "temp_f": 35,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 4,
               "wind_mph": 5
             },
             {
-              "time": "2026-12-31 20:00",
+              "time": "2026-12-31 21:00",
               "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
-              "wind_mph": 5
-            },
-            {
-              "time": "2026-12-31 21:00",
-              "temp_f": 33,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 4,
               "wind_mph": 5
             },
             {
               "time": "2026-12-31 22:00",
-              "temp_f": 33,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 4,
               "wind_mph": 5
             },
             {
               "time": "2026-12-31 23:00",
-              "temp_f": 33,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 4,
               "wind_mph": 5
             }
           ],
           "day": {
             "mintemp_f": 25,
-            "maxtemp_f": 39
+            "maxtemp_f": 40
           }
         },
         {
@@ -756,150 +700,150 @@
           "hour": [
             {
               "time": "2027-01-01 00:00",
-              "temp_f": 32,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 4,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 01:00",
-              "temp_f": 32,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 3,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 02:00",
-              "temp_f": 32,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 3,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 03:00",
+              "temp_f": 33,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "2 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 3,
+              "wind_mph": 2
+            },
+            {
+              "time": "2027-01-01 04:00",
+              "temp_f": 33,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "2 mph",
+              "wind_dir": "S",
+              "precipitation_probability_pct": 3,
+              "wind_mph": 2
+            },
+            {
+              "time": "2027-01-01 05:00",
               "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "2 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
-              "wind_mph": 2
-            },
-            {
-              "time": "2027-01-01 04:00",
-              "temp_f": 31,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "2 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 6,
-              "wind_mph": 2
-            },
-            {
-              "time": "2027-01-01 05:00",
-              "temp_f": 31,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "2 mph",
-              "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 3,
               "wind_mph": 2
             },
             {
               "time": "2027-01-01 06:00",
-              "temp_f": 30,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "2 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 6,
+              "precipitation_probability_pct": 3,
               "wind_mph": 2
             },
             {
               "time": "2027-01-01 07:00",
-              "temp_f": 30,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "2 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 3,
+              "precipitation_probability_pct": 4,
               "wind_mph": 2
             },
             {
               "time": "2027-01-01 08:00",
-              "temp_f": 30,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "2 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 3,
+              "precipitation_probability_pct": 4,
               "wind_mph": 2
             },
             {
               "time": "2027-01-01 09:00",
-              "temp_f": 31,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "SSE",
-              "precipitation_probability_pct": 3,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-01 10:00",
               "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "SSE",
-              "precipitation_probability_pct": 3,
+              "precipitation_probability_pct": 4,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-01 10:00",
+              "temp_f": 34,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "SSE",
+              "precipitation_probability_pct": 4,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 11:00",
-              "temp_f": 35,
+              "temp_f": 36,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "S",
-              "precipitation_probability_pct": 3,
+              "precipitation_probability_pct": 4,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 12:00",
-              "temp_f": 37,
+              "temp_f": 38,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "5 mph",
               "wind_dir": "SSW",
-              "precipitation_probability_pct": 3,
+              "precipitation_probability_pct": 4,
               "wind_mph": 5
             },
             {
               "time": "2027-01-01 13:00",
-              "temp_f": 38,
+              "temp_f": 39,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -910,7 +854,7 @@
             },
             {
               "time": "2027-01-01 14:00",
-              "temp_f": 39,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -921,7 +865,7 @@
             },
             {
               "time": "2027-01-01 15:00",
-              "temp_f": 39,
+              "temp_f": 41,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -932,7 +876,7 @@
             },
             {
               "time": "2027-01-01 16:00",
-              "temp_f": 39,
+              "temp_f": 41,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -943,7 +887,7 @@
             },
             {
               "time": "2027-01-01 17:00",
-              "temp_f": 37,
+              "temp_f": 40,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -954,7 +898,7 @@
             },
             {
               "time": "2027-01-01 18:00",
-              "temp_f": 36,
+              "temp_f": 38,
               "condition": {
                 "text": "Mostly Cloudy"
               },
@@ -971,18 +915,18 @@
               },
               "wind": "3 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 20:00",
-              "temp_f": 33,
+              "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             },
             {
@@ -993,35 +937,35 @@
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 22:00",
-              "temp_f": 32,
+              "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             },
             {
               "time": "2027-01-01 23:00",
-              "temp_f": 31,
+              "temp_f": 33,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             }
           ],
           "day": {
-            "mintemp_f": 30,
-            "maxtemp_f": 39
+            "mintemp_f": 32,
+            "maxtemp_f": 41
           }
         },
         {
@@ -1029,204 +973,215 @@
           "hour": [
             {
               "time": "2027-01-02 00:00",
-              "temp_f": 31,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 3
             },
             {
               "time": "2027-01-02 01:00",
-              "temp_f": 30,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
+              "precipitation_probability_pct": 6,
               "wind_mph": 3
             },
             {
               "time": "2027-01-02 02:00",
-              "temp_f": 29,
+              "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
+              "precipitation_probability_pct": 6,
               "wind_mph": 3
             },
             {
               "time": "2027-01-02 03:00",
-              "temp_f": 29,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 04:00",
-              "temp_f": 28,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 05:00",
-              "temp_f": 28,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 06:00",
-              "temp_f": 28,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 2,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 07:00",
-              "temp_f": 28,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 08:00",
-              "temp_f": 29,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 09:00",
-              "temp_f": 30,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "NNE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 5
-            },
-            {
-              "time": "2027-01-02 10:00",
               "temp_f": 31,
               "condition": {
                 "text": "Mostly Cloudy"
               },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 04:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 05:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 06:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 6,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 07:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 3,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 08:00",
+              "temp_f": 31,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "3 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 3,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 09:00",
+              "temp_f": 32,
+              "condition": {
+                "text": "Partly Sunny"
+              },
               "wind": "5 mph",
               "wind_dir": "NNE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 3,
+              "wind_mph": 5
+            },
+            {
+              "time": "2027-01-02 10:00",
+              "temp_f": 33,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "5 mph",
+              "wind_dir": "NNE",
+              "precipitation_probability_pct": 3,
               "wind_mph": 5
             },
             {
               "time": "2027-01-02 11:00",
-              "temp_f": 33,
+              "temp_f": 35,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Sunny"
               },
               "wind": "5 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 3,
               "wind_mph": 5
             },
             {
               "time": "2027-01-02 12:00",
-              "temp_f": 35,
+              "temp_f": 36,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Sunny"
               },
               "wind": "6 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 3,
               "wind_mph": 6
             },
             {
               "time": "2027-01-02 13:00",
-              "temp_f": 36,
+              "temp_f": 38,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "6 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 6
             },
             {
               "time": "2027-01-02 14:00",
-              "temp_f": 37,
+              "temp_f": 39,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "6 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
               "wind_mph": 6
             },
             {
               "time": "2027-01-02 15:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 5
-            },
-            {
-              "time": "2027-01-02 16:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "5 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 5
-            },
-            {
-              "time": "2027-01-02 17:00",
-              "temp_f": 36,
+              "temp_f": 39,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "5 mph",
               "wind_dir": "NE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 0,
+              "wind_mph": 5
+            },
+            {
+              "time": "2027-01-02 16:00",
+              "temp_f": 39,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "5 mph",
+              "wind_dir": "NE",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 5
+            },
+            {
+              "time": "2027-01-02 17:00",
+              "temp_f": 38,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "5 mph",
+              "wind_dir": "NE",
+              "precipitation_probability_pct": 0,
               "wind_mph": 5
             },
             {
               "time": "2027-01-02 18:00",
+              "temp_f": 36,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "ENE",
+              "precipitation_probability_pct": 0,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 19:00",
               "temp_f": 34,
               "condition": {
                 "text": "Mostly Cloudy"
@@ -1237,64 +1192,53 @@
               "wind_mph": 3
             },
             {
-              "time": "2027-01-02 19:00",
+              "time": "2027-01-02 20:00",
+              "temp_f": 33,
+              "condition": {
+                "text": "Mostly Cloudy"
+              },
+              "wind": "3 mph",
+              "wind_dir": "ENE",
+              "precipitation_probability_pct": 1,
+              "wind_mph": 3
+            },
+            {
+              "time": "2027-01-02 21:00",
               "temp_f": 32,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
-              "wind_dir": "ENE",
-              "precipitation_probability_pct": 0,
+              "wind_dir": "E",
+              "precipitation_probability_pct": 1,
               "wind_mph": 3
             },
             {
-              "time": "2027-01-02 20:00",
+              "time": "2027-01-02 22:00",
               "temp_f": 31,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
-              "wind_dir": "ENE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 21:00",
-              "temp_f": 30,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 22:00",
-              "temp_f": 29,
-              "condition": {
-                "text": "Mostly Cloudy"
-              },
-              "wind": "3 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 3
             },
             {
               "time": "2027-01-02 23:00",
-              "temp_f": 29,
+              "temp_f": 31,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 3
             }
           ],
           "day": {
-            "mintemp_f": 28,
-            "maxtemp_f": 37
+            "mintemp_f": 31,
+            "maxtemp_f": 39
           }
         },
         {
@@ -1302,18 +1246,18 @@
           "hour": [
             {
               "time": "2027-01-03 00:00",
-              "temp_f": 28,
+              "temp_f": 30,
               "condition": {
-                "text": "Partly Cloudy"
+                "text": "Mostly Cloudy"
               },
               "wind": "3 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 3
             },
             {
               "time": "2027-01-03 01:00",
-              "temp_f": 28,
+              "temp_f": 30,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -1324,7 +1268,7 @@
             },
             {
               "time": "2027-01-03 02:00",
-              "temp_f": 27,
+              "temp_f": 29,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -1335,7 +1279,7 @@
             },
             {
               "time": "2027-01-03 03:00",
-              "temp_f": 26,
+              "temp_f": 29,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -1346,7 +1290,7 @@
             },
             {
               "time": "2027-01-03 04:00",
-              "temp_f": 26,
+              "temp_f": 28,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -1357,7 +1301,7 @@
             },
             {
               "time": "2027-01-03 05:00",
-              "temp_f": 26,
+              "temp_f": 28,
               "condition": {
                 "text": "Partly Cloudy"
               },
@@ -1368,31 +1312,9 @@
             },
             {
               "time": "2027-01-03 06:00",
-              "temp_f": 26,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "3 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-03 07:00",
-              "temp_f": 27,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "3 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-03 08:00",
               "temp_f": 28,
               "condition": {
-                "text": "Partly Sunny"
+                "text": "Mostly Sunny"
               },
               "wind": "5 mph",
               "wind_dir": "E",
@@ -1400,14 +1322,36 @@
               "wind_mph": 5
             },
             {
-              "time": "2027-01-03 09:00",
+              "time": "2027-01-03 07:00",
+              "temp_f": 28,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "5 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 1,
+              "wind_mph": 5
+            },
+            {
+              "time": "2027-01-03 08:00",
               "temp_f": 29,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "6 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
+              "wind_mph": 6
+            },
+            {
+              "time": "2027-01-03 09:00",
+              "temp_f": 30,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "6 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 1,
               "wind_mph": 6
             },
             {
@@ -1418,7 +1362,7 @@
               },
               "wind": "7 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 7
             },
             {
@@ -1429,7 +1373,7 @@
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 0,
+              "precipitation_probability_pct": 1,
               "wind_mph": 8
             },
             {
@@ -1438,10 +1382,10 @@
               "condition": {
                 "text": "Partly Sunny"
               },
-              "wind": "9 mph",
+              "wind": "8 mph",
               "wind_dir": "ESE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 9
+              "precipitation_probability_pct": 1,
+              "wind_mph": 8
             },
             {
               "time": "2027-01-03 13:00",
@@ -1451,7 +1395,7 @@
               },
               "wind": "9 mph",
               "wind_dir": "ESE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 4,
               "wind_mph": 9
             },
             {
@@ -1462,51 +1406,51 @@
               },
               "wind": "9 mph",
               "wind_dir": "ESE",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 4,
               "wind_mph": 9
             },
             {
               "time": "2027-01-03 15:00",
-              "temp_f": 39,
+              "temp_f": 40,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "9 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 4,
               "wind_mph": 9
             },
             {
               "time": "2027-01-03 16:00",
+              "temp_f": 40,
+              "condition": {
+                "text": "Partly Sunny"
+              },
+              "wind": "9 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 4,
+              "wind_mph": 9
+            },
+            {
+              "time": "2027-01-03 17:00",
               "temp_f": 39,
               "condition": {
                 "text": "Partly Sunny"
               },
               "wind": "9 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 1,
-              "wind_mph": 9
-            },
-            {
-              "time": "2027-01-03 17:00",
-              "temp_f": 38,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "9 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 4,
               "wind_mph": 9
             },
             {
               "time": "2027-01-03 18:00",
-              "temp_f": 36,
+              "temp_f": 37,
               "condition": {
                 "text": "Mostly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 1,
+              "precipitation_probability_pct": 4,
               "wind_mph": 8
             },
             {
@@ -1517,57 +1461,57 @@
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             },
             {
               "time": "2027-01-03 20:00",
               "temp_f": 34,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             },
             {
               "time": "2027-01-03 21:00",
               "temp_f": 33,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             },
             {
               "time": "2027-01-03 22:00",
-              "temp_f": 33,
+              "temp_f": 32,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             },
             {
               "time": "2027-01-03 23:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             }
           ],
           "day": {
-            "mintemp_f": 26,
-            "maxtemp_f": 39
+            "mintemp_f": 28,
+            "maxtemp_f": 40
           }
         },
         {
@@ -1575,167 +1519,167 @@
           "hour": [
             {
               "time": "2027-01-04 00:00",
-              "temp_f": 34,
+              "temp_f": 31,
               "condition": {
-                "text": "Mostly Cloudy"
+                "text": "Partly Cloudy"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 4,
+              "precipitation_probability_pct": 11,
               "wind_mph": 8
             },
             {
               "time": "2027-01-04 01:00",
-              "temp_f": 34,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "8 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 8
             },
             {
               "time": "2027-01-04 02:00",
-              "temp_f": 34,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "9 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 9
             },
             {
               "time": "2027-01-04 03:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "9 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 9
             },
             {
               "time": "2027-01-04 04:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "10 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 10
             },
             {
               "time": "2027-01-04 05:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "10 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 10
             },
             {
               "time": "2027-01-04 06:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
-                "text": "Slight Chance Freezing Rain"
+                "text": "Slight Chance Rain And Snow Showers"
               },
               "wind": "10 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 15,
+              "precipitation_probability_pct": 19,
               "wind_mph": 10
             },
             {
               "time": "2027-01-04 07:00",
-              "temp_f": 33,
+              "temp_f": 31,
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
               "wind": "10 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 27,
+              "precipitation_probability_pct": 22,
               "wind_mph": 10
             },
             {
               "time": "2027-01-04 08:00",
-              "temp_f": 34,
+              "temp_f": 32,
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
               "wind": "10 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 27,
+              "precipitation_probability_pct": 22,
               "wind_mph": 10
             },
             {
               "time": "2027-01-04 09:00",
+              "temp_f": 33,
+              "condition": {
+                "text": "Slight Chance Rain Showers"
+              },
+              "wind": "12 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 22,
+              "wind_mph": 12
+            },
+            {
+              "time": "2027-01-04 10:00",
               "temp_f": 35,
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 27,
-              "wind_mph": 12
-            },
-            {
-              "time": "2027-01-04 10:00",
-              "temp_f": 36,
-              "condition": {
-                "text": "Slight Chance Rain Showers"
-              },
-              "wind": "12 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 27,
+              "precipitation_probability_pct": 22,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 11:00",
-              "temp_f": 38,
+              "temp_f": 37,
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 27,
+              "precipitation_probability_pct": 22,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 12:00",
-              "temp_f": 40,
+              "temp_f": 39,
               "condition": {
                 "text": "Slight Chance Rain Showers"
               },
               "wind": "13 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 27,
+              "precipitation_probability_pct": 22,
               "wind_mph": 13
             },
             {
               "time": "2027-01-04 13:00",
+              "temp_f": 41,
+              "condition": {
+                "text": "Chance Rain Showers"
+              },
+              "wind": "13 mph",
+              "wind_dir": "E",
+              "precipitation_probability_pct": 43,
+              "wind_mph": 13
+            },
+            {
+              "time": "2027-01-04 14:00",
               "temp_f": 42,
               "condition": {
                 "text": "Chance Rain Showers"
               },
               "wind": "13 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 32,
-              "wind_mph": 13
-            },
-            {
-              "time": "2027-01-04 14:00",
-              "temp_f": 43,
-              "condition": {
-                "text": "Chance Rain Showers"
-              },
-              "wind": "13 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 32,
+              "precipitation_probability_pct": 43,
               "wind_mph": 13
             },
             {
@@ -1746,7 +1690,7 @@
               },
               "wind": "13 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 32,
+              "precipitation_probability_pct": 43,
               "wind_mph": 13
             },
             {
@@ -1757,89 +1701,89 @@
               },
               "wind": "13 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 32,
+              "precipitation_probability_pct": 43,
               "wind_mph": 13
             },
             {
               "time": "2027-01-04 17:00",
-              "temp_f": 43,
+              "temp_f": 42,
               "condition": {
                 "text": "Chance Rain Showers"
               },
               "wind": "13 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 32,
+              "precipitation_probability_pct": 43,
               "wind_mph": 13
             },
             {
               "time": "2027-01-04 18:00",
-              "temp_f": 42,
+              "temp_f": 41,
               "condition": {
                 "text": "Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 32,
+              "precipitation_probability_pct": 43,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 19:00",
-              "temp_f": 41,
+              "temp_f": 40,
               "condition": {
-                "text": "Chance Rain And Snow Showers"
+                "text": "Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 43,
+              "precipitation_probability_pct": 51,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 20:00",
-              "temp_f": 41,
+              "temp_f": 40,
               "condition": {
-                "text": "Chance Rain And Snow Showers"
+                "text": "Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 43,
+              "precipitation_probability_pct": 51,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 21:00",
-              "temp_f": 40,
+              "temp_f": 39,
               "condition": {
-                "text": "Chance Rain And Snow Showers"
+                "text": "Chance Rain Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 43,
+              "precipitation_probability_pct": 51,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 22:00",
-              "temp_f": 40,
+              "temp_f": 39,
               "condition": {
                 "text": "Chance Rain And Snow Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 43,
+              "precipitation_probability_pct": 51,
               "wind_mph": 12
             },
             {
               "time": "2027-01-04 23:00",
-              "temp_f": 40,
+              "temp_f": 39,
               "condition": {
                 "text": "Chance Rain And Snow Showers"
               },
               "wind": "12 mph",
               "wind_dir": "E",
-              "precipitation_probability_pct": 43,
+              "precipitation_probability_pct": 51,
               "wind_mph": 12
             }
           ],
           "day": {
-            "mintemp_f": 33,
+            "mintemp_f": 31,
             "maxtemp_f": 43
           }
         }
@@ -1847,22 +1791,22 @@
     },
     "pointForecast": {
       "url": "https://api.weather.gov/gridpoints/GRR/44,54/forecast",
-      "updatedAt": "2026-12-29T18:06:14+00:00",
+      "updatedAt": "2026-12-29T23:03:29+00:00",
       "periods": [
         {
           "startTime": "2027-01-03T06:00:00-05:00",
           "endTime": "2027-01-03T18:00:00-05:00",
-          "detailedForecast": "Partly sunny, with a high near 39."
+          "detailedForecast": "Partly sunny, with a high near 40."
         },
         {
           "startTime": "2027-01-03T18:00:00-05:00",
           "endTime": "2027-01-04T06:00:00-05:00",
-          "detailedForecast": "A slight chance of freezing rain after 1am. Mostly cloudy, with a low around 31."
+          "detailedForecast": "A slight chance of rain and snow showers after 1am. Mostly cloudy, with a low around 29."
         },
         {
           "startTime": "2027-01-04T06:00:00-05:00",
           "endTime": "2027-01-04T18:00:00-05:00",
-          "detailedForecast": "A slight chance of freezing rain before 7am, then a chance of rain showers. Mostly cloudy, with a high near 43."
+          "detailedForecast": "A chance of rain and snow showers. Partly sunny, with a high near 43."
         }
       ]
     },
@@ -1874,66 +1818,59 @@
           "name": "Sparta / Paul C. Miller Airport",
           "samples": [
             {
-              "observedAt": "2026-12-29T15:35:00.000Z",
-              "temp_f": 28,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T15:56:00.000Z",
-              "temp_f": 28,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T16:15:00.000Z",
-              "temp_f": 28,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T16:35:00.000Z",
-              "temp_f": 30,
+              "observedAt": "2026-12-29T20:36:00.000Z",
+              "temp_f": 36,
               "visibility_miles": "10+",
               "wind_mph": 3,
               "weatherCode": null
             },
             {
-              "observedAt": "2026-12-29T16:55:00.000Z",
+              "observedAt": "2026-12-29T20:55:00.000Z",
+              "temp_f": 36,
+              "visibility_miles": "10+",
+              "wind_mph": 3,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T21:15:00.000Z",
+              "temp_f": 36,
+              "visibility_miles": "10+",
+              "wind_mph": 5,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T21:35:00.000Z",
+              "temp_f": 36,
+              "visibility_miles": "10+",
+              "wind_mph": 2,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T21:55:00.000Z",
+              "temp_f": 34,
+              "visibility_miles": "10+",
+              "wind_mph": 2,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T22:15:00.000Z",
+              "temp_f": 34,
+              "visibility_miles": "10+",
+              "wind_mph": 1,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T22:36:00.000Z",
               "temp_f": 32,
               "visibility_miles": "10+",
-              "wind_mph": 3,
+              "wind_mph": 1,
               "weatherCode": null
             },
             {
-              "observedAt": "2026-12-29T17:15:00.000Z",
+              "observedAt": "2026-12-29T22:56:00.000Z",
               "temp_f": 32,
               "visibility_miles": "10+",
-              "wind_mph": 3,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T17:35:00.000Z",
-              "temp_f": 34,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T17:55:00.000Z",
-              "temp_f": 34,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T18:16:00.000Z",
-              "temp_f": 34,
-              "visibility_miles": "10+",
-              "wind_mph": 2,
+              "wind_mph": 1,
               "weatherCode": null
             }
           ]
@@ -1943,22 +1880,22 @@
           "name": "Grand Rapids / Gerald R. Ford Airport",
           "samples": [
             {
-              "observedAt": "2026-12-29T15:53:00.000Z",
-              "temp_f": 31,
+              "observedAt": "2026-12-29T20:53:00.000Z",
+              "temp_f": 38,
               "visibility_miles": "10+",
-              "wind_mph": 6,
+              "wind_mph": 5,
               "weatherCode": null
             },
             {
-              "observedAt": "2026-12-29T16:53:00.000Z",
-              "temp_f": 33,
-              "visibility_miles": "10+",
-              "wind_mph": 6,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2026-12-29T17:53:00.000Z",
+              "observedAt": "2026-12-29T21:53:00.000Z",
               "temp_f": 36,
+              "visibility_miles": "10+",
+              "wind_mph": 8,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2026-12-29T22:53:00.000Z",
+              "temp_f": 35,
               "visibility_miles": "10+",
               "wind_mph": 5,
               "weatherCode": null
