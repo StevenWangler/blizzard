@@ -1,54 +1,53 @@
 {
   "architecture": "single-forecaster-v1",
   "final": {
-    "snow_day_probability": 2,
-    "confidence_level": "moderate",
-    "student_summary": "Monday’s bus ride looks mostly dry, but any wet spots left overnight could freeze before temperatures rise.",
+    "snow_day_probability": 1,
+    "confidence_level": "high",
+    "student_summary": "Monday morning should be mostly dry for the bus ride, though any pavement still wet from Sunday could be slick near freezing.",
     "primary_factors": [
-      "Rockford’s hourly forecast shows 0% precipitation through 6 a.m. Monday and 14% at 7–8 a.m. No accumulating snow or freezing rain is forecast for the bus run.",
-      "Sunday reaches about 40°F before temperatures fall to around freezing by 9 p.m. and reach 30°F before dawn. Any leftover moisture could refreeze, but wet pavement, ice and treatment on local bus routes are unverified.",
-      "During the 6–8 a.m. bus run, temperatures are forecast at 31–32°F with southeast winds around 12 mph. Extreme cold and poor visibility are not forecast, and gusts up to 25 mph are not a strong drifting signal without evidence of loose snow.",
-      "The Rockford point forecast gives a 40% chance of rain showers after 1 p.m., well after morning buses and with temperatures in the low 40s."
+      "The January 4 forecast shows no accumulating snow or freezing rain before the 6–8 a.m. bus run. Hourly precipitation chances are 0% at 6 a.m. and 14% at 7 and 8 a.m.",
+      "Air temperatures fall to about 30°F overnight and reach 31–32°F during the bus run. That could refreeze existing moisture, but Sunday's forecast is dry and local pavement moisture, traction, and treatment are unknown.",
+      "Rain showers are possible around or after 1 p.m., when temperatures are forecast to be in the low 40s. The forecast does not indicate drifting snow, poor visibility, or dangerous wind chills during the morning commute."
     ],
     "timeline": {
-      "conditions_start": "Sunday, January 3, around 9 p.m. EST: Air temperatures reach freezing, so any lingering moisture could start to refreeze.",
-      "peak_impact_time": "Monday, January 4, 6–8 a.m. EST: Any untreated slick spots would matter most during bus travel; widespread icing is not forecast.",
-      "conditions_improve": "Monday, January 4, around 9–10 a.m. EST: Air temperatures rise to 34–35°F, reducing the risk of refreezing, though slick spots could linger."
+      "conditions_start": "Sunday, January 3, around 9 p.m. EST: air temperatures reach freezing, so any remaining pavement moisture could begin to refreeze.",
+      "peak_impact_time": "Monday, January 4, 6–8 a.m. EST: temperatures are near freezing during bus travel, but no widespread travel hazard is forecast.",
+      "conditions_improve": "Monday, January 4, around 9–10 a.m. EST: air temperatures rise into the mid-30s, reducing the risk of refreezing. Any afternoon showers are expected to fall as rain."
     },
-    "decision_rationale": "A districtwide, full-day weather closure looks unlikely. The supplied NWS Rockford point forecast (`https://api.weather.gov/gridpoints/GRR/44,54/forecast`), updated January 2 at 9:03 a.m. EST, puts the chance of showers after the morning bus run. The NWS Grand Rapids discussion (`https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi`), issued January 2 at 5:43 a.m. EST, also favored a dry Sunday and light rain Monday afternoon. ([ready2.arl.noaa.gov](https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=discuss&state=mi))\n\nThe dry overnight forecast gives crews several hours to check or address slick spots before the early decision and bus travel, but no dated local pavement or treatment report was found. Road temperatures, leftover moisture and snow or ice amounts on local routes are unknown. The nearby Sparta airport reports on January 2, 6:35–9:15 a.m. EST, stayed at 21–23°F with winds of 0–2 mph and visibility of at least 10 miles. Grand Rapids, used for regional context, reported 25–27°F from 6:53–8:53 a.m., with winds easing from 6 mph to calm and visibility also at least 10 miles. Both stations had missing weather codes, so snowfall intensity is unknown. The regional forecast favored dry weather that morning, but matching local hourly forecasts were unavailable for a direct comparison. Neither station establishes Monday road conditions. An earlier shift to freezing precipitation or verified widespread ice on bus routes would raise the estimate. Rockford Public Schools makes the closure decision.",
+    "decision_rationale": "A districtwide, full-day weather closure is very unlikely. The supplied NWS Grand Rapids Rockford point forecast (https://api.weather.gov/gridpoints/GRR/44,54/forecast), updated January 2 at 1:03 p.m. EST, keeps the main chance of rain well after morning buses. The overnight forecast gives crews time to respond if isolated slick spots are reported before the early decision, but there is no verified route or treatment report. In the supplied NOAA airport observations (https://aviationweather.gov/api/data/metar?ids=K8D4,KGRR&format=json&hours=6), nearby Sparta reported 36–39°F, winds of 7–10 mph, and visibility of at least 10 miles from 10:35 a.m. to 1:15 p.m. EST January 2. Grand Rapids warmed from 30°F to 37°F, with calm to 8 mph winds and visibility of at least 10 miles from 10:21 a.m. to 12:53 p.m. EST. Neither station supplied a weather code, so snow intensity is unknown. No matching Saturday forecast hours were supplied for comparison. These readings provide regional context, not evidence of Monday's pavement conditions. The district makes the closure decision.",
     "alternative_scenarios": [
       {
-        "scenario": "Morning stays mostly dry, with rain holding off until afternoon",
-        "probability": 95,
-        "impact": "School is likely to run on its usual schedule."
+        "scenario": "Mostly dry morning with no meaningful travel disruption",
+        "probability": 97,
+        "impact": "Normal bus travel is likely, even if rain develops in the afternoon."
       },
       {
-        "scenario": "Leftover moisture refreezes on some local routes",
-        "probability": 3,
-        "impact": "Some buses could run slowly, or the district could consider a delay."
-      },
-      {
-        "scenario": "Widespread ice makes multiple bus routes unsafe through the morning",
+        "scenario": "Isolated slick spots where pavement stays wet overnight",
         "probability": 2,
-        "impact": "A full-day closure becomes plausible if the routes cannot be made safe in time."
+        "impact": "Some neighborhood roads, sidewalks, or bus stops could be slick without warranting a districtwide closure."
+      },
+      {
+        "scenario": "Earlier freezing precipitation or reports of widespread icing before buses run",
+        "probability": 1,
+        "impact": "A delay or closure becomes more plausible if multiple bus routes are affected and there is little time to treat them."
       }
     ],
     "recommendations": {
       "for_schools": [
-        "Recheck the forecast Sunday evening and verify traction on local bus routes before Monday’s decision if pavement is wet or icing is reported."
+        "Plan for normal operations and recheck the forecast Sunday evening. If icing appears possible, verify conditions on bus routes before dispatch."
       ],
       "for_residents": [
-        "Plan for a normal school day, check district messages Monday morning, and watch for slick spots where pavement stayed wet."
+        "Plan for a normal school morning, watch for slick spots on untreated surfaces, and check official district messages before leaving."
       ],
       "for_authorities": [
-        "If ice is observed, share the specific road segment, report time and treatment status so the district can assess affected routes."
+        "If slick spots are reported, verify and share the affected road or segment, report time, and any confirmed treatment status."
       ]
     },
     "updates_needed": true,
-    "next_evaluation_time": "2027-01-03T19:00:00-05:00"
+    "next_evaluation_time": "Sunday, January 3, 2027, at 7:00 p.m. EST (suggested recheck, not an official update time)"
   },
-  "evidenceTimestamp": "2027-01-02T14:19:42.905Z",
-  "timestamp": "2027-01-02T14:20:20.974Z",
+  "evidenceTimestamp": "2027-01-02T18:19:18.104Z",
+  "timestamp": "2027-01-02T18:19:36.135Z",
   "targetDate": "2027-01-04",
   "targetDayName": "Monday",
   "daysAhead": 2,
@@ -71,57 +70,13 @@
     },
     "source": {
       "forecast": "https://api.weather.gov/gridpoints/GRR/44,54/forecast/hourly",
-      "updatedAt": "2027-01-02T14:03:32+00:00"
+      "updatedAt": "2027-01-02T18:03:36+00:00"
     },
     "forecast": {
       "forecastday": [
         {
           "date": "2027-01-02",
           "hour": [
-            {
-              "time": "2027-01-02 09:00",
-              "temp_f": 29,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "3 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 3
-            },
-            {
-              "time": "2027-01-02 10:00",
-              "temp_f": 33,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "6 mph",
-              "wind_dir": "NE",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 6
-            },
-            {
-              "time": "2027-01-02 11:00",
-              "temp_f": 35,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "7 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 7
-            },
-            {
-              "time": "2027-01-02 12:00",
-              "temp_f": 37,
-              "condition": {
-                "text": "Partly Sunny"
-              },
-              "wind": "8 mph",
-              "wind_dir": "E",
-              "precipitation_probability_pct": 0,
-              "wind_mph": 8
-            },
             {
               "time": "2027-01-02 13:00",
               "temp_f": 38,
@@ -799,7 +754,7 @@
     },
     "pointForecast": {
       "url": "https://api.weather.gov/gridpoints/GRR/44,54/forecast",
-      "updatedAt": "2027-01-02T14:03:32+00:00",
+      "updatedAt": "2027-01-02T18:03:36+00:00",
       "periods": [
         {
           "startTime": "2027-01-03T06:00:00-05:00",
@@ -826,66 +781,66 @@
           "name": "Sparta / Paul C. Miller Airport",
           "samples": [
             {
-              "observedAt": "2027-01-02T11:35:00.000Z",
-              "temp_f": 23,
+              "observedAt": "2027-01-02T15:35:00.000Z",
+              "temp_f": 36,
               "visibility_miles": "10+",
-              "wind_mph": 2,
+              "wind_mph": 7,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T11:55:00.000Z",
-              "temp_f": 21,
+              "observedAt": "2027-01-02T15:55:00.000Z",
+              "temp_f": 36,
               "visibility_miles": "10+",
-              "wind_mph": 1,
+              "wind_mph": 10,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T12:15:00.000Z",
-              "temp_f": 23,
+              "observedAt": "2027-01-02T16:15:00.000Z",
+              "temp_f": 37,
               "visibility_miles": "10+",
-              "wind_mph": 2,
+              "wind_mph": 8,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T12:35:00.000Z",
-              "temp_f": 23,
+              "observedAt": "2027-01-02T16:35:00.000Z",
+              "temp_f": 37,
               "visibility_miles": "10+",
-              "wind_mph": 1,
+              "wind_mph": 9,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T12:56:00.000Z",
-              "temp_f": 21,
+              "observedAt": "2027-01-02T16:55:00.000Z",
+              "temp_f": 39,
               "visibility_miles": "10+",
-              "wind_mph": 0,
+              "wind_mph": 10,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T13:15:00.000Z",
-              "temp_f": 21,
+              "observedAt": "2027-01-02T17:15:00.000Z",
+              "temp_f": 37,
               "visibility_miles": "10+",
-              "wind_mph": 1,
+              "wind_mph": 8,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T13:35:00.000Z",
-              "temp_f": 21,
+              "observedAt": "2027-01-02T17:35:00.000Z",
+              "temp_f": 39,
               "visibility_miles": "10+",
-              "wind_mph": 1,
+              "wind_mph": 9,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T13:55:00.000Z",
-              "temp_f": 21,
+              "observedAt": "2027-01-02T17:56:00.000Z",
+              "temp_f": 39,
               "visibility_miles": "10+",
-              "wind_mph": 0,
+              "wind_mph": 9,
               "weatherCode": null
             },
             {
-              "observedAt": "2027-01-02T14:15:00.000Z",
-              "temp_f": 23,
+              "observedAt": "2027-01-02T18:15:00.000Z",
+              "temp_f": 37,
               "visibility_miles": "10+",
-              "wind_mph": 2,
+              "wind_mph": 9,
               "weatherCode": null
             }
           ]
@@ -895,24 +850,31 @@
           "name": "Grand Rapids / Gerald R. Ford Airport",
           "samples": [
             {
-              "observedAt": "2027-01-02T11:53:00.000Z",
-              "temp_f": 27,
-              "visibility_miles": "10+",
-              "wind_mph": 6,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2027-01-02T12:53:00.000Z",
-              "temp_f": 25,
-              "visibility_miles": "10+",
-              "wind_mph": 3,
-              "weatherCode": null
-            },
-            {
-              "observedAt": "2027-01-02T13:53:00.000Z",
-              "temp_f": 26,
+              "observedAt": "2027-01-02T15:21:00.000Z",
+              "temp_f": 30,
               "visibility_miles": "10+",
               "wind_mph": 0,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2027-01-02T15:53:00.000Z",
+              "temp_f": 32,
+              "visibility_miles": "10+",
+              "wind_mph": 7,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2027-01-02T16:53:00.000Z",
+              "temp_f": 35,
+              "visibility_miles": "10+",
+              "wind_mph": 8,
+              "weatherCode": null
+            },
+            {
+              "observedAt": "2027-01-02T17:53:00.000Z",
+              "temp_f": 37,
+              "visibility_miles": "10+",
+              "wind_mph": 6,
               "weatherCode": null
             }
           ]
